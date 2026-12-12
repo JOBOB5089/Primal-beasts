@@ -37,31 +37,49 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   );
 }
 
-/** Subtle 3D tilt + glare on pointer devices. */
-export function Tilt({ children, className = "" }: { children: ReactNode; className?: string }) {
+/**
+ * Interactive 3D tilt. Rotates the card toward the pointer, lifts it, and feeds --px/--py (parallax depth for the
+ * artwork layers) and --gx/--gy (foil + glare position) to everything inside. Mouse hover, or press-and-move on touch.
+ */
+export function Tilt({ children, className = "", max = 16 }: { children: ReactNode; className?: string; max?: number }) {
   const reduce = useReducedMotion();
+  const inner = useRef<HTMLDivElement>(null);
+  const frame = useRef(0);
+  const reset = () => {
+    const el = inner.current;
+    if (!el) return;
+    cancelAnimationFrame(frame.current);
+    el.classList.remove("pb-active");
+    el.style.transform = "";
+    el.style.setProperty("--px", "0");
+    el.style.setProperty("--py", "0");
+  };
   return (
     <div
-      className={`group [perspective:900px] ${className}`}
+      className={`[perspective:900px] ${className}`}
       onPointerMove={(e) => {
-        if (reduce || e.pointerType !== "mouse") return;
-        const el = e.currentTarget.firstElementChild as HTMLElement | null;
-        if (!el) return;
+        const el = inner.current;
+        if (reduce || !el) return;
+        if (e.pointerType !== "mouse" && e.buttons === 0) return;
         const r = e.currentTarget.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateY(-4px)`;
-        el.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
-        el.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
+        const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) - 0.5;
+        const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) - 0.5;
+        cancelAnimationFrame(frame.current);
+        frame.current = requestAnimationFrame(() => {
+          el.classList.add("pb-active");
+          el.style.transform = `rotateY(${(x * max * 2).toFixed(2)}deg) rotateX(${(-y * max * 2).toFixed(2)}deg) translateZ(18px)`;
+          el.style.setProperty("--px", (x * 2).toFixed(3));
+          el.style.setProperty("--py", (y * 2).toFixed(3));
+          el.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(1)}%`);
+          el.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(1)}%`);
+        });
       }}
-      onPointerLeave={(e) => {
-        const el = e.currentTarget.firstElementChild as HTMLElement | null;
-        if (el) el.style.transform = "";
-      }}
+      onPointerLeave={reset}
+      onPointerCancel={reset}
+      onPointerUp={(e) => e.pointerType !== "mouse" && reset()}
     >
-      <div className="relative transition-transform duration-200 ease-out will-change-transform">
+      <div ref={inner} className="pb-tilt relative transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]">
         {children}
-        <div className="pointer-events-none absolute inset-0 rounded-[14px] opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,30%), rgba(255,255,255,0.18), transparent 45%)" }} />
       </div>
     </div>
   );

@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CARDS, cardArtwork, familyOf, getCard, movesOf } from "@/data/catalog";
-import { CardFace, EnergyPips } from "@/components/card-face";
+import { CardFace, EnergyPips, classFrame } from "@/components/card-face";
+import { Card3DViewer } from "@/components/card-3d-viewer";
+import { CardKeyNav, RandomCardButton, ShareButton } from "@/components/card-tools";
+import { Tilt } from "@/components/ui";
+import { getSettings } from "@/lib/repo";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -29,6 +33,7 @@ export default async function CardPage({ params }: { params: Promise<{ slug: str
   const next = CARDS[(idx + 1) % CARDS.length];
   const related = CARDS.filter((c) => c.slug !== slug && familyOf(c.element).name === fam.name).slice(0, 6);
   const hasArt = Boolean(cardArtwork(card));
+  const settings = await getSettings();
 
   return (
     <article className="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6">
@@ -40,11 +45,11 @@ export default async function CardPage({ params }: { params: Promise<{ slug: str
       </nav>
 
       <div className="mt-6 grid gap-10 md:grid-cols-[minmax(0,360px)_1fr]">
-        <div>
-          <div className="mx-auto max-w-[360px]">
-            <CardFace card={card} priority />
-          </div>
-          {!hasArt && <p className="mt-3 text-center text-xs text-muted">Official artwork for this card hasn't been added yet — the picture shown is a placeholder.</p>}
+        <div className="md:sticky md:top-24 md:self-start">
+          <Card3DViewer frame={classFrame(card.cardClass)} name={card.name}>
+            <CardFace card={card} priority uid={`${card.slug}-3d`} />
+          </Card3DViewer>
+          <p className="mt-3 text-center text-xs text-muted">{hasArt ? "Drag the card to turn it." : "Drag to turn it · concept design, official artwork coming soon"}</p>
         </div>
 
         <div>
@@ -53,6 +58,10 @@ export default async function CardPage({ params }: { params: Promise<{ slug: str
           </p>
           <h1 className="font-display mt-1 text-6xl leading-none sm:text-7xl">{card.name}</h1>
           {card.subspecies && <p className="mt-2 text-lg text-white/70">Subspecies: {card.subspecies}</p>}
+          <div className="mt-5 flex flex-wrap gap-2">
+            <ShareButton title={`${card.name} — Primal Beasts`} path={`/cards/${card.slug}`} />
+            <RandomCardButton slugs={CARDS.map((c) => c.slug)} current={card.slug} />
+          </div>
 
           <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
@@ -67,7 +76,7 @@ export default async function CardPage({ params }: { params: Promise<{ slug: str
               </div>
             ))}
           </dl>
-          <p className="mt-2 text-xs text-muted">Element family: {fam.name}</p>
+          
 
           <h2 className="font-display mt-10 text-4xl">Attacks & abilities</h2>
           <ul className="mt-4 space-y-3">
@@ -108,12 +117,26 @@ export default async function CardPage({ params }: { params: Promise<{ slug: str
             </p>
           )}
 
-          <div className="mt-10 flex justify-between gap-3 text-sm">
-            <Link href={`/cards/${prev.slug}`} className="rounded-full border border-line px-4 py-2 hover:border-white/40" rel="prev">
-              ← #{prev.number} {prev.name}
+          <div className="mt-10 flex items-center justify-between gap-3 text-sm">
+            <Link href={`/cards/${prev.slug}`} className="rounded-full border border-line px-4 py-2 hover:border-white/40" rel="prev" aria-keyshortcuts="ArrowLeft">
+              ← <span className="hidden sm:inline">#{prev.number} </span>{prev.name}
             </Link>
-            <Link href={`/cards/${next.slug}`} className="rounded-full border border-line px-4 py-2 hover:border-white/40" rel="next">
-              #{next.number} {next.name} →
+            <span className="hidden text-xs text-muted lg:inline">Tip: use ← → keys</span>
+            <Link href={`/cards/${next.slug}`} className="rounded-full border border-line px-4 py-2 hover:border-white/40" rel="next" aria-keyshortcuts="ArrowRight">
+              <span className="hidden sm:inline">#{next.number} </span>{next.name} →
+            </Link>
+          </div>
+          <CardKeyNav prev={prev.slug} next={next.slug} />
+
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-fire/40 bg-gradient-to-r from-fire/15 to-primal/10 p-5">
+            <div>
+              <p className="font-display text-4xl leading-none text-white">
+                ₹{settings.official_price} <span className="text-lg text-white/60">per pack</span>
+              </p>
+              <p className="mt-1 text-sm text-white/70">8–10 cards from the 80-card set in every pack</p>
+            </div>
+            <Link href="/order" className="rounded-full bg-fire px-5 py-3 font-semibold text-black hover:bg-fire-2">
+              Order a pack
             </Link>
           </div>
         </div>
@@ -128,7 +151,9 @@ export default async function CardPage({ params }: { params: Promise<{ slug: str
             {related.map((c) => (
               <li key={c.slug}>
                 <Link href={`/cards/${c.slug}`} aria-label={c.name}>
-                  <CardFace card={c} compact />
+                  <Tilt>
+                    <CardFace card={c} compact />
+                  </Tilt>
                 </Link>
               </li>
             ))}

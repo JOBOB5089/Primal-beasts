@@ -1,25 +1,55 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CARDS, getCard } from "@/data/catalog";
-import { QUICK_START, WIN_CONDITION } from "@/data/rules";
+import { WIN_CONDITION } from "@/data/rules";
 import { getFacts, getSettings } from "@/lib/repo";
 import { whatsappOrderLink } from "@/lib/whatsapp";
 import { CardFace } from "@/components/card-face";
 import { OrderButton } from "@/components/order-button";
+import { RandomCardButton } from "@/components/card-tools";
 import { Reveal, Tilt } from "@/components/ui";
 
 export const revalidate = 60;
 
-const HERO_CARDS = ["infernyx", "dimensional-king", "pyrorex"];
-const FEATURED = ["nebulisk", "voidrake", "chronorex", "nocturnis", "obsidigon", "tempestalon"];
+const HERO_CARDS = ["infernyx", "pyrorex"];
+const CLASS_PREVIEW: Record<string, string> = { Dragon: "voidrake", Dinosaur: "obsidigon", God: "dimensional-king" };
+const FEATURED = ["nebulisk", "chronorex", "nocturnis", "tempestalon", "frost-fang", "terravolt", "hydrakeel", "astroraptor"];
+/** FAQs already answered by the hero chips are left out on the home page to keep it light. */
+const FAQ_SKIP = new Set(["audience", "players", "duration", "price"]);
+
+type IconName = "cards" | "players" | "clock" | "age" | "pack" | "spark";
+function Icon({ name }: { name: IconName }) {
+  const d = {
+    cards: "M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3-2h9a2 2 0 0 1 2 2v13",
+    players: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a5 5 0 0 0-4-5",
+    clock: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-15v5l3 2",
+    age: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9L12 3Z",
+    pack: "M6 3h12l1 18H5L6 3Zm3 4h6",
+    spark: "M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3 2-7Z",
+  }[name];
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={d} />
+    </svg>
+  );
+}
+
+const SELLING_POINTS: { icon: IconName; big: string; small: string }[] = [
+  { icon: "cards", big: "80", small: "unique cards" },
+  { icon: "players", big: "2", small: "players" },
+  { icon: "clock", big: "30–45", small: "min games" },
+  { icon: "age", big: "10–18", small: "years" },
+];
 
 export default async function Home() {
   const [settings, facts] = await Promise.all([getSettings(), getFacts()]);
-  const wa = whatsappOrderLink(settings.whatsapp_number, { price: settings.official_price });
+  const price = settings.official_price;
+  const wa = whatsappOrderLink(settings.whatsapp_number, { price });
   const gods = CARDS.filter((c) => c.cardClass === "God").sort((a, b) => b.power - a.power);
-  const faqs = facts.filter((f) => f.status === "verified" && f.isPublic && f.question && f.value);
-  const heroCards = HERO_CARDS.map(getCard).filter(Boolean) as NonNullable<ReturnType<typeof getCard>>[];
-  const featured = FEATURED.map(getCard).filter(Boolean) as NonNullable<ReturnType<typeof getCard>>[];
+  const faqs = facts.filter((f) => f.status === "verified" && f.isPublic && f.question && f.value && !FAQ_SKIP.has(f.key));
+  const pick = (slugs: string[]) => slugs.map(getCard).filter(Boolean) as NonNullable<ReturnType<typeof getCard>>[];
+  const heroCards = pick(HERO_CARDS);
+  const featured = pick(FEATURED);
   const counts = { Dragon: 0, Dinosaur: 0, God: 0 } as Record<string, number>;
   for (const c of CARDS) counts[c.cardClass]++;
 
@@ -27,149 +57,154 @@ export default async function Home() {
     <>
       {/* HERO */}
       <section className="stone relative -mt-16 overflow-hidden pt-16">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-14 pt-8 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pb-20 lg:pt-14">
           <div>
-            <h1 className="sr-only">Primal Beasts</h1>
-            <div className="relative aspect-[719/332] w-full max-w-[520px]">
-              <Image src="/images/brand/logo.png" alt="Primal Beasts logo" fill priority sizes="(max-width: 768px) 90vw, 520px" className="object-contain" />
+            <h1 className="sr-only">Primal Beasts — the trading card game of Dragons, Dinosaurs and Gods</h1>
+            <div className="relative aspect-[719/332] w-full max-w-[480px]">
+              <Image src="/images/brand/logo.png" alt="Primal Beasts logo" fill priority sizes="(max-width: 768px) 90vw, 480px" className="object-contain" />
             </div>
-            <p className="font-display mt-4 text-5xl text-white sm:text-6xl">Unleash your beast.</p>
-            <p className="mt-4 max-w-xl text-lg text-white/75">A physical trading card game where strategy, powerful creatures and competition come together. 80 Dragons, Dinosaurs and Gods. 2 players. 30–45 minutes of battle.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/cards" className="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-5 py-3 font-semibold text-white transition hover:border-primal hover:bg-primal/10">
-                Explore the cards
-              </Link>
-              <Link href="/how-to-play" className="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-5 py-3 font-semibold text-white transition hover:border-white/50">
-                How to play
-              </Link>
-              <OrderButton href={wa} label={`Order your pack · ₹${settings.official_price}`} />
+            <p className="font-display mt-3 text-5xl leading-none text-white sm:text-6xl">Unleash your beast.</p>
+            <p className="mt-3 text-lg text-white/75">The physical card game of Dragons, Dinosaurs &amp; Gods.</p>
+
+            {/* Price badge */}
+            <div className="mt-6 inline-flex items-stretch overflow-hidden rounded-2xl border border-fire/60 bg-fire/10 shadow-[0_0_40px_-12px_rgba(255,90,31,0.7)]">
+              <div className="px-5 py-3">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-fire-2">Per pack</p>
+                <p className="font-display text-6xl leading-none text-white">₹{price}</p>
+              </div>
+              <div className="flex flex-col justify-center gap-1 border-l border-fire/40 bg-black/20 px-4 py-3 text-sm">
+                <span className="flex items-center gap-2 text-white">
+                  <Icon name="pack" /> 8–10 cards
+                </span>
+                <span className="flex items-center gap-2 text-gold">
+                  <Icon name="spark" /> Chance of a powerful card
+                </span>
+              </div>
             </div>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <OrderButton href={wa} label="Order your pack" size="lg" />
+              <Link href="/cards" className="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-6 py-4 text-lg font-semibold text-white transition hover:border-primal hover:bg-primal/10">
+                See the cards
+              </Link>
+            </div>
+
+            <ul className="mt-8 grid max-w-lg grid-cols-4 gap-2" aria-label="Key facts">
+              {SELLING_POINTS.map((s) => (
+                <li key={s.small} className="rounded-xl border border-line bg-surface/70 px-2 py-2.5 text-center">
+                  <span className="mx-auto flex w-fit text-primal-2">
+                    <Icon name={s.icon} />
+                  </span>
+                  <p className="font-display mt-1 text-2xl leading-none text-white">{s.big}</p>
+                  <p className="text-[11px] text-muted">{s.small}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="relative mx-auto h-[440px] w-full max-w-[520px] sm:h-[520px]">
-            <div className="absolute left-0 top-10 w-[42%] -rotate-12 sm:left-2">{heroCards[0] && <CardFace card={heroCards[0]} compact />}</div>
-            <div className="absolute right-0 top-10 w-[42%] rotate-12 sm:right-2">{heroCards[2] && <CardFace card={heroCards[2]} compact />}</div>
-            <div className="pack-stage absolute left-1/2 top-1/2 h-[92%] w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-[28px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
+
+          <div className="relative mx-auto h-[420px] w-full max-w-[520px] sm:h-[520px]">
+            <div className="pack-stage absolute left-1/2 top-1/2 h-[90%] w-[60%] -translate-x-1/2 -translate-y-1/2 rounded-[28px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
               <div className="animate-float relative h-full w-full">
                 <Image src="/images/pack/pack-front.jpg" alt="The Primal Beasts pack: a white resealable pouch with the logo on the front" fill priority sizes="(max-width: 768px) 60vw, 330px" className="object-contain p-3 mix-blend-multiply" />
               </div>
             </div>
+            <div className="absolute left-0 top-12 w-[40%] -rotate-12 sm:left-2">
+              <Tilt>{heroCards[0] && <CardFace card={heroCards[0]} compact uid="hero-l" />}</Tilt>
+            </div>
+            <div className="absolute right-0 top-12 w-[40%] rotate-12 sm:right-2">
+              <Tilt>{heroCards[1] && <CardFace card={heroCards[1]} compact uid="hero-r" />}</Tilt>
+            </div>
+            <span className="font-display absolute bottom-6 right-0 rotate-6 rounded-xl bg-fire px-3 py-1.5 text-2xl text-black shadow-xl sm:right-4">₹{price}</span>
           </div>
         </div>
       </section>
 
-      {/* 1. WHAT IS */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6" aria-labelledby="what">
+      {/* CLASSES */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-labelledby="discover">
         <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primal-2">What is Primal Beasts?</p>
-          <h2 id="what" className="font-display mt-2 max-w-3xl text-5xl leading-none sm:text-6xl">
-            A real card game for <span className="split-text">friends and family</span> — built to be competitive.
+          <h2 id="discover" className="font-display text-5xl sm:text-6xl">
+            Three classes. <span className="split-text">One winner.</span>
           </h2>
         </Reveal>
-        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {[
-            ["2", "players, head to head"],
-            ["30–45", "minutes per game"],
-            ["10–18", "years — designed for"],
-            ["80", "numbered creatures"],
-          ].map(([n, l], i) => (
-            <Reveal key={l} delay={i * 0.06} className="rounded-2xl border border-line bg-surface p-5">
-              <p className="font-display text-5xl text-white">{n}</p>
-              <p className="mt-1 text-sm text-muted">{l}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* 2. DISCOVER */}
-      <section className="border-y border-line bg-surface/40" aria-labelledby="discover">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-          <Reveal>
-            <h2 id="discover" className="font-display text-5xl sm:text-6xl">Discover the creatures</h2>
-            <p className="mt-3 max-w-2xl text-white/70">Three classes. Dozens of elements, from Plasma and Blizzard to Void and Time.</p>
-          </Reveal>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {[
-              { k: "Dragon", t: "Dragons", c: "from-fire/25", d: "Most Dragon attacks run on dragon energy. Fire, storms, shadows and the cosmos." },
-              { k: "Dinosaur", t: "Dinosaurs", c: "from-primal/25", d: "Many are based on real species — from Tyrannosaurus Rex to Therizinosaurus." },
-              { k: "God", t: "Gods", c: "from-gold/25", d: "The six most powerful cards in the game, with 1200–2000 power." },
-            ].map((x, i) => (
-              <Reveal key={x.k} delay={i * 0.08}>
-                <Link href={`/cards?class=${x.k}`} className={`group block h-full rounded-2xl border border-line bg-gradient-to-br ${x.c} to-transparent p-6 transition hover:border-white/30`}>
-                  <p className="font-display text-6xl text-white">{counts[x.k]}</p>
-                  <h3 className="font-display text-3xl text-white">{x.t}</h3>
-                  <p className="mt-2 text-sm text-white/70">{x.d}</p>
-                  <span className="mt-4 inline-block text-sm font-semibold text-fire-2 group-hover:underline">See all {x.t.toLowerCase()} →</span>
+        <div className="mt-8 grid max-w-4xl grid-cols-3 gap-3 sm:gap-5">
+          {(["Dragon", "Dinosaur", "God"] as const).map((k, i) => {
+            const preview = getCard(CLASS_PREVIEW[k]);
+            const label = k === "Dinosaur" ? "Dinosaurs" : `${k}s`;
+            const tone = k === "Dragon" ? "text-fire-2" : k === "Dinosaur" ? "text-primal-2" : "text-gold";
+            return (
+              <Reveal key={k} delay={i * 0.08}>
+                <Link href={`/cards?class=${k}`} className="group block rounded-2xl border border-line bg-surface p-2.5 transition hover:border-white/30 sm:p-4">
+                  {preview && (
+                    <Tilt>
+                      <CardFace card={preview} compact uid={`class-${k}`} />
+                    </Tilt>
+                  )}
+                  <p className={`font-display mt-3 text-4xl leading-none sm:text-5xl ${tone}`}>{counts[k]}</p>
+                  <p className="font-display text-xl text-white sm:text-2xl">{label} →</p>
                 </Link>
               </Reveal>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* 3. HOW IT WORKS */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6" aria-labelledby="how">
-        <Reveal>
-          <h2 id="how" className="font-display text-5xl sm:text-6xl">How the game works</h2>
-          <p className="mt-3 max-w-2xl text-white/70">{WIN_CONDITION}</p>
-        </Reveal>
-        <ol className="mt-10 grid gap-3 md:grid-cols-5">
-          {QUICK_START.map((s, i) => (
-            <Reveal key={s.step} delay={i * 0.05} className="rounded-2xl border border-line bg-surface p-5">
-              <li className="list-none">
-                <span className="font-display text-4xl text-fire">0{s.step}</span>
-                <p className="mt-2 text-sm text-white/80">{s.text}</p>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
-        <Link href="/how-to-play" className="mt-8 inline-block font-semibold text-primal-2 hover:underline">
-          Full rules & board layout →
-        </Link>
+      {/* GOAL */}
+      <section className="border-y border-line bg-surface/40" aria-labelledby="goal">
+        <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primal-2">How you win</p>
+            <h2 id="goal" className="font-display mt-1 text-4xl leading-tight sm:text-5xl">
+              {WIN_CONDITION}
+            </h2>
+          </div>
+          <Link href="/how-to-play" className="shrink-0 rounded-full border border-white/20 px-5 py-3 font-semibold text-white hover:border-primal">
+            Learn in 5 steps →
+          </Link>
+        </div>
       </section>
 
-      {/* 4. EXPLORE THE CARDS */}
-      <section className="border-y border-line bg-surface/40" aria-labelledby="explore">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <Reveal>
-              <h2 id="explore" className="font-display text-5xl sm:text-6xl">Explore the cards</h2>
-              <p className="mt-3 text-white/70">Every card's power, HP, attacks and energy costs.</p>
-            </Reveal>
-            <Link href="/cards" className="rounded-full border border-white/20 px-5 py-2.5 font-semibold text-white hover:border-fire">
-              Open the catalog
+      {/* FEATURED — horizontal swipe on phones */}
+      <section className="mx-auto max-w-7xl py-16" aria-labelledby="explore">
+        <div className="flex flex-wrap items-end justify-between gap-3 px-4 sm:px-6">
+          <Reveal>
+            <h2 id="explore" className="font-display text-5xl sm:text-6xl">Every card, unique.</h2>
+            <p className="mt-1 text-sm text-muted">Hover or press a card to tilt it.</p>
+          </Reveal>
+          <div className="flex gap-2">
+            <RandomCardButton slugs={CARDS.map((c) => c.slug)} label="Random card" />
+            <Link href="/cards" className="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black hover:bg-white/90">
+              All 80 cards
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {featured.map((c, i) => (
-              <Reveal key={c.slug} delay={i * 0.04}>
-                <Link href={`/cards/${c.slug}`} aria-label={`${c.name}, ${c.cardClass}, power ${c.power}`}>
-                  <Tilt>
-                    <CardFace card={c} compact />
-                  </Tilt>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
         </div>
+        <ul className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 lg:grid lg:grid-cols-8 lg:overflow-visible">
+          {featured.map((c) => (
+            <li key={c.slug} className="w-[42%] shrink-0 snap-start sm:w-[28%] lg:w-auto">
+              <Link href={`/cards/${c.slug}`} aria-label={`${c.name}, ${c.cardClass}, power ${c.power}`}>
+                <Tilt>
+                  <CardFace card={c} compact uid={`feat-${c.slug}`} />
+                </Tilt>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* 5. GODS */}
-      <section className="relative overflow-hidden" aria-labelledby="gods">
-        <div className="absolute inset-0 bg-[radial-gradient(800px_400px_at_50%_0%,rgba(245,197,66,0.12),transparent)]" aria-hidden />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      {/* GODS */}
+      <section className="relative overflow-hidden border-y border-line" aria-labelledby="gods">
+        <div className="absolute inset-0 bg-[radial-gradient(800px_400px_at_50%_0%,rgba(245,197,66,0.14),transparent)]" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">The most powerful cards</p>
-            <h2 id="gods" className="font-display mt-2 text-5xl sm:text-6xl">Meet the Gods</h2>
-            <p className="mt-3 max-w-2xl text-white/70">Six Gods sit at the top of the game. Most have a signature attack you can only use once per game — choose the moment well.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">1200–2000 power</p>
+            <h2 id="gods" className="font-display mt-1 text-5xl sm:text-6xl">The six Gods</h2>
           </Reveal>
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
             {gods.map((c, i) => (
               <Reveal key={c.slug} delay={i * 0.05}>
                 <Link href={`/cards/${c.slug}`} aria-label={`${c.name}, God, power ${c.power}`}>
                   <Tilt>
-                    <CardFace card={c} compact />
+                    <CardFace card={c} compact uid={`god-${c.slug}`} />
                   </Tilt>
-                  <p className="mt-2 text-center text-xs text-muted">{c.signatureAttack?.name}</p>
                 </Link>
               </Reveal>
             ))}
@@ -177,79 +212,66 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 6. THE PACK */}
-      <section className="border-y border-line bg-surface/40" aria-labelledby="pack">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2">
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              ["/images/pack/pack-front.jpg", "Front of the Primal Beasts pack"],
-              ["/images/pack/pack-back.jpg", "Back of the pack with the Quick Start guide and 14 printed rules"],
-            ].map(([src, alt]) => (
-              <div key={src} className="pack-stage relative aspect-[2/3] overflow-hidden rounded-2xl">
-                <Image src={src} alt={alt} fill sizes="(max-width: 1024px) 45vw, 300px" className="object-contain p-2" />
-              </div>
-            ))}
+      {/* PRICE + ORDER */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-labelledby="order">
+        <div className="grid items-center gap-8 overflow-hidden rounded-3xl border border-fire/40 bg-gradient-to-br from-fire/15 via-surface to-primal/10 p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr]">
+          <div className="pack-stage relative mx-auto aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-2xl">
+            <Image src="/images/pack/pack-front.jpg" alt="Front of the Primal Beasts pack" fill sizes="320px" className="object-contain p-3" />
           </div>
-          <Reveal>
-            <h2 id="pack" className="font-display text-5xl sm:text-6xl">The physical pack</h2>
-            <ul className="mt-6 space-y-3 text-white/80">
-              <li>• 8–10 physical cards in every pack</li>
-              <li>• A chance of pulling a high-value, powerful card</li>
-              <li>• White resealable pouch — Quick Start guide and all 14 rules printed on the back</li>
-              <li>
-                • <span className="font-semibold text-white">₹{settings.official_price}</span> per pack
-              </li>
+          <div>
+            <h2 id="order" className="font-display text-5xl sm:text-6xl">Get your pack</h2>
+            <p className="font-display mt-2 text-8xl leading-none text-white">
+              ₹{price}
+              <span className="ml-2 text-2xl text-white/60">/ pack</span>
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2 text-sm">
+              {["8–10 physical cards", "Chance of a powerful card", "Rules printed on the pouch"].map((t) => (
+                <li key={t} className="rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-white/85">
+                  ✓ {t}
+                </li>
+              ))}
             </ul>
-            <div className="mt-8">
-              <OrderButton href={wa} />
+            <ol className="mt-6 grid grid-cols-3 gap-2 text-center text-xs text-white/75 sm:text-sm">
+              {["Tap Order", "Send on WhatsApp", "Founder confirms"].map((t, i) => (
+                <li key={t} className="rounded-xl border border-line bg-surface/80 px-2 py-3">
+                  <span className="font-display block text-2xl text-primal-2">{i + 1}</span>
+                  {t}
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <OrderButton href={wa} label={`Order · ₹${price}`} size="lg" />
+              <Link href="/order" className="text-sm font-semibold text-white/80 underline-offset-4 hover:underline">
+                Order details
+              </Link>
             </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 7. HOW TO ORDER */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6" aria-labelledby="order">
-        <Reveal>
-          <h2 id="order" className="font-display text-5xl sm:text-6xl">How to order</h2>
-        </Reveal>
-        <ol className="mt-10 grid gap-3 md:grid-cols-3">
-          {[
-            ["Tap Order", "WhatsApp opens with your order message already written."],
-            ["Send the message", "Add your name and area, and how many packs you want."],
-            ["Founder confirms", "The founder replies personally to confirm the order, payment and how you'll get your pack."],
-          ].map(([t, d], i) => (
-            <Reveal key={t} delay={i * 0.06} className="rounded-2xl border border-line bg-surface p-6">
-              <li className="list-none">
-                <span className="font-display text-4xl text-primal-2">0{i + 1}</span>
-                <h3 className="font-display mt-1 text-3xl">{t}</h3>
-                <p className="mt-1 text-sm text-white/70">{d}</p>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
-        <p className="mt-6 text-sm text-muted">Under 18? Please ask a parent or guardian before ordering.</p>
-      </section>
-
-      {/* 8. FAQ */}
-      <section id="faq" className="border-t border-line bg-surface/40" aria-labelledby="faq-h">
-        <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-          <h2 id="faq-h" className="font-display text-5xl sm:text-6xl">Frequently asked questions</h2>
-          <div className="mt-8 divide-y divide-line rounded-2xl border border-line bg-surface">
-            {faqs.map((f) => (
-              <details key={f.key} className="group px-5 py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
-                  {f.question}
-                  <span className="text-fire transition group-open:rotate-45" aria-hidden>
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 text-white/75">{f.value}</p>
-              </details>
-            ))}
+            <p className="mt-4 text-xs text-muted">Under 18? Ask a parent or guardian before ordering.</p>
           </div>
-          <p className="mt-4 text-sm text-muted">Can't find your answer? Tap “Ask the Beast Guide” or message us on WhatsApp.</p>
         </div>
       </section>
+
+      {/* FAQ */}
+      {faqs.length > 0 && (
+        <section id="faq" className="border-t border-line bg-surface/40" aria-labelledby="faq-h">
+          <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+            <h2 id="faq-h" className="font-display text-5xl">Questions</h2>
+            <div className="mt-6 divide-y divide-line rounded-2xl border border-line bg-surface">
+              {faqs.map((f) => (
+                <details key={f.key} className="group px-5 py-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
+                    {f.question}
+                    <span className="text-xl text-fire transition group-open:rotate-45" aria-hidden>
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 text-white/75">{f.value}</p>
+                </details>
+              ))}
+            </div>
+            <p className="mt-4 text-sm text-muted">More questions? Tap “Ask” in the corner.</p>
+          </div>
+        </section>
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

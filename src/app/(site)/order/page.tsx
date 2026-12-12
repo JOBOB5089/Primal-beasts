@@ -38,11 +38,19 @@ export default async function OrderPage() {
 
         <div className="order-1 lg:order-2">
           <h1 className="font-display text-6xl sm:text-7xl">Get your pack</h1>
-          <p className="mt-3 text-lg text-white/75">A physical trading card game for 2 players, ages 10–18. Each white resealable pouch holds 8–10 cards from the 80-card set — with a chance of pulling a powerful card.</p>
-          <p className="font-display mt-6 text-6xl text-white">
-            ₹{settings.official_price}
-            <span className="ml-2 text-2xl text-muted">per pack</span>
-          </p>
+          <div className="mt-5 inline-flex flex-wrap items-end gap-x-4 gap-y-2 rounded-2xl border border-fire/60 bg-fire/10 px-5 py-4 shadow-[0_0_40px_-12px_rgba(255,90,31,0.7)]">
+            <p className="font-display text-7xl leading-none text-white">
+              ₹{settings.official_price}
+              <span className="ml-2 text-2xl text-white/60">/ pack</span>
+            </p>
+            <ul className="flex flex-wrap gap-2 pb-1 text-xs">
+              {["8–10 cards", "Chance of a powerful card", "2 players · ages 10–18"].map((t) => (
+                <li key={t} className="rounded-full border border-white/15 bg-black/30 px-2.5 py-1 text-white/85">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
           {offers.length > 0 && (
             <ul className="mt-4 space-y-2">
               {offers.map((o) => (

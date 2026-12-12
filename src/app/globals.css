@@ -78,3 +78,87 @@ body {
   outline: 2px solid var(--color-fire-2);
   outline-offset: 2px;
 }
+
+/* ---------- 3D cards: foil, glare, parallax, particles ---------- */
+.pb-foil,
+.pb-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.pb-foil {
+  background: repeating-linear-gradient(
+    115deg,
+    hsl(330 100% 70% / 0) 0%,
+    hsl(330 100% 72% / 0.55) 7%,
+    hsl(200 100% 70% / 0.55) 14%,
+    hsl(120 90% 65% / 0.5) 21%,
+    hsl(50 100% 65% / 0.55) 28%,
+    hsl(330 100% 70% / 0) 36%
+  );
+  background-size: 260% 260%;
+  background-position: var(--gx, 50%) var(--gy, 50%);
+  mix-blend-mode: color-dodge;
+}
+.pb-foil-gold {
+  background: repeating-linear-gradient(115deg, #fff3c400 0%, #fff3c4aa 9%, #f5c54299 16%, #ff8a3d66 22%, #fff3c400 32%);
+  background-size: 240% 240%;
+  background-position: var(--gx, 50%) var(--gy, 50%);
+}
+.pb-glare {
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgb(255 255 255 / 0.32), transparent 48%);
+  mix-blend-mode: overlay;
+}
+.pb-active .pb-foil,
+.pb-show-foil .pb-foil {
+  opacity: calc(var(--foil, 0.5) * 0.6);
+}
+.pb-active .pb-glare,
+.pb-show-foil .pb-glare {
+  opacity: 1;
+}
+.pb-active .pb-card {
+  box-shadow: 0 30px 50px -18px rgb(0 0 0 / 0.9);
+}
+.pb-layer {
+  transition: transform 0.2s ease-out;
+}
+@keyframes pb-drift {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+.pb-active .pb-drift,
+.pb-show-foil .pb-drift {
+  animation: pb-drift 4s linear infinite;
+  transform-box: fill-box;
+}
+/* Touch screens have no hover: give every card a slow foil sheen so the finish is still visible. */
+@keyframes pb-sheen {
+  0%, 100% { background-position: 0% 30%; }
+  50% { background-position: 100% 70%; }
+}
+@media (hover: none) {
+  .pb-card .pb-foil {
+    opacity: calc(var(--foil, 0.5) * 0.22);
+    animation: pb-sheen 7s ease-in-out infinite;
+  }
+}
+
+/* 3D viewer: card thickness */
+.pb-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  backface-visibility: visible;
+}
+
+/* Keep the chat button clear of the mobile order bar */
+@media (max-width: 639px) {
+  html[data-orderbar="1"] .pb-chat-btn { bottom: 5.75rem; }
+  html[data-orderbar="1"] .pb-chat-panel { bottom: 10rem; }
+  .pb-chat-btn { transition: bottom 0.3s ease; }
+}

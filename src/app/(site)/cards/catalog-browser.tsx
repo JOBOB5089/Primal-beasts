@@ -5,6 +5,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { CARDS, CLASSES, ELEMENT_FAMILIES, familyOf, type Card } from "@/data/catalog";
 import { CardFace } from "@/components/card-face";
 import { Tilt } from "@/components/ui";
+import { RandomCardButton } from "@/components/card-tools";
 
 type Sort = "number" | "power-desc" | "power-asc" | "hp-desc" | "name-asc" | "name-desc";
 const SORTS: { v: Sort; l: string }[] = [
@@ -38,6 +39,7 @@ export function CatalogBrowser() {
   const [maxPower, setMaxPower] = useState<number>(Number(sp.get("max") ?? POWER_MAX) || POWER_MAX);
   const [sort, setSort] = useState<Sort>((sp.get("sort") as Sort) || "number");
   const dq = useDeferredValue(q);
+  const [showFilters, setShowFilters] = useState(false);
 
   // keep URL shareable
   useEffect(() => {
@@ -107,12 +109,22 @@ export function CatalogBrowser() {
     <div>
       <div className="sticky top-16 z-30 -mx-4 border-b border-line bg-bg/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6">
         <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr_1fr_1.2fr]">
-          <div>
+          <div className="flex gap-2">
             <label htmlFor="cat-q" className="sr-only">
               Search by name
             </label>
             <input id="cat-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, attack, species…" className={select} autoComplete="off" />
+            <button
+              type="button"
+              onClick={() => setShowFilters((v) => !v)}
+              aria-expanded={showFilters}
+              aria-controls="cat-more"
+              className={`shrink-0 rounded-xl border px-3 text-sm font-semibold md:hidden ${showFilters ? "border-fire text-fire-2" : "border-line text-white"}`}
+            >
+              Filters
+            </button>
           </div>
+          <div id="cat-more" className={`${showFilters ? "grid" : "hidden"} gap-3 md:contents`}>
           <div>
             <label htmlFor="cat-family" className="sr-only">
               Element family
@@ -173,6 +185,7 @@ export function CatalogBrowser() {
             </label>
             <input id="pmax" type="number" inputMode="numeric" min={0} max={POWER_MAX} step={50} value={maxPower} onChange={(e) => setMaxPower(Math.min(POWER_MAX, Number(e.target.value) || POWER_MAX))} className={select} aria-describedby="prange" />
           </fieldset>
+          </div>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by class">
           {["", ...CLASSES].map((c) => (
@@ -186,8 +199,21 @@ export function CatalogBrowser() {
               {c ? `${c === "Dinosaur" ? "Dinosaurs" : `${c}s`}` : "All"}
             </button>
           ))}
+          <button
+            type="button"
+            aria-pressed={sort === "power-desc"}
+            onClick={() => setSort(sort === "power-desc" ? "number" : "power-desc")}
+            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${sort === "power-desc" ? "border-gold bg-gold text-black" : "border-line text-white hover:border-white/40"}`}
+          >
+            Strongest first
+          </button>
+          <RandomCardButton
+            slugs={results.map((c) => c.slug)}
+            label="Surprise me"
+            className="inline-flex items-center gap-1.5 rounded-full border border-primal/60 px-4 py-1.5 text-sm font-medium text-primal-2 transition hover:bg-primal/10"
+          />
           <span id="prange" className="ml-auto text-sm text-muted" aria-live="polite">
-            {results.length} of {CARDS.length} cards · power {minPower}–{maxPower}
+            {results.length} of {CARDS.length} cards
           </span>
           {filtered && (
             <button type="button" onClick={reset} className="text-sm font-semibold text-fire-2 hover:underline">
@@ -209,7 +235,7 @@ export function CatalogBrowser() {
         <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {results.map((c) => (
             <li key={c.slug}>
-              <Link href={`/cards/${c.slug}`} className="block focus:outline-none" aria-label={`${c.name} — ${c.cardClass}, ${c.element}, power ${c.power}, HP ${c.hp}`}>
+              <Link href={`/cards/${c.slug}`} className="block" aria-label={`${c.name} — ${c.cardClass}, ${c.element}, power ${c.power}, HP ${c.hp}`}>
                 <Tilt>
                   <CardFace card={c} />
                 </Tilt>

@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { familyOf, type Card, type Move } from "@/data/catalog";
+import { cardDesign } from "@/lib/card-design";
 import { CardArt } from "./card-art";
 
 export function classFrame(cardClass: Card["cardClass"]) {
@@ -19,22 +21,42 @@ export function EnergyPips({ cost, size = "sm" }: { cost: Move["cost"]; size?: "
   );
 }
 
-/** The collectible card visual (63:88). Purely presentational — data comes straight from the workbook. */
-export function CardFace({ card, priority = false, compact = false }: { card: Card; priority?: boolean; compact?: boolean }) {
-  const fam = familyOf(card.element);
-  const sig = card.signatureAttack;
+/** Seeded corner ornament — one of four shapes, so frames differ card to card. */
+function Corner({ variant, color, className }: { variant: number; color: string; className: string }) {
+  const d = ["M0 0 L10 0 L0 10 Z", "M0 0 C 8 0, 10 2, 10 10 C 6 6, 4 4, 0 0 Z", "M0 0 L10 0 L10 2 L2 2 L2 10 L0 10 Z", "M0 0 L6 0 L10 4 L4 4 L4 10 L0 6 Z"][variant % 4];
   return (
-    <div className="relative aspect-[63/88] w-full rounded-[14px] p-[3px] shadow-[0_10px_40px_-12px_rgba(0,0,0,0.8)]" style={{ background: classFrame(card.cardClass) }}>
-      <div className="flex h-full flex-col overflow-hidden rounded-[11px] bg-[#0e0e11]">
+    <svg viewBox="0 0 10 10" className={`pointer-events-none absolute h-3.5 w-3.5 ${className}`} aria-hidden>
+      <path d={d} fill={color} />
+    </svg>
+  );
+}
+
+/**
+ * The collectible card visual (63:88). Data comes straight from the workbook; the look (palette, corners,
+ * artwork, foil) is generated per card. Wrap in <Tilt> for interactive 3D.
+ */
+export function CardFace({ card, priority = false, compact = false, uid }: { card: Card; priority?: boolean; compact?: boolean; uid?: string }) {
+  const fam = familyOf(card.element);
+  const d = cardDesign(card);
+  const p = d.palette;
+  const sig = card.signatureAttack;
+  const style = { background: classFrame(card.cardClass), "--foil": d.foil } as CSSProperties;
+  return (
+    <div className="pb-card relative aspect-[63/88] w-full rounded-[14px] p-[3px] shadow-[0_14px_40px_-12px_rgba(0,0,0,0.85)]" style={style}>
+      <div className="relative flex h-full flex-col overflow-hidden rounded-[11px]" style={{ background: `linear-gradient(180deg, ${p.deep} 0%, #0e0e11 55%, ${p.deep} 100%)`, boxShadow: `inset 0 0 0 1px ${p.base}55` }}>
+        <Corner variant={d.parts.marking} color={p.accent} className="left-1 top-1" />
+        <Corner variant={d.parts.marking} color={p.accent} className="right-1 top-1 -scale-x-100" />
         <div className="flex items-center justify-between gap-2 px-2.5 pt-2 pb-1.5">
-          <span className={`font-display leading-none text-white ${compact ? "text-[15px]" : "text-lg"} truncate`}>{card.name}</span>
+          <span className={`font-display leading-none text-white ${compact ? "text-[15px]" : "text-lg"} truncate`} style={{ textShadow: `0 0 12px ${p.base}` }}>
+            {card.name}
+          </span>
           <span className="shrink-0 font-display text-sm leading-none text-white/90">
             <span className="text-[10px] text-white/50">HP </span>
             {card.hp}
           </span>
         </div>
-        <div className="relative mx-2 flex-[1.25] overflow-hidden rounded-md ring-1 ring-white/10">
-          <CardArt card={card} priority={priority} showLabel={!compact} />
+        <div className="relative mx-2 min-h-0 flex-1 overflow-hidden rounded-md" style={{ boxShadow: `0 0 0 1px ${p.base}88, 0 0 18px -4px ${p.base}` }}>
+          <CardArt card={card} priority={priority} showLabel={!compact} uid={uid} />
         </div>
         <div className="flex items-center justify-between px-2.5 pt-1.5 text-[10px] uppercase tracking-wider">
           <span className="font-semibold" style={{ color: fam.color }}>
@@ -43,7 +65,7 @@ export function CardFace({ card, priority = false, compact = false }: { card: Ca
           <span className="text-white/55">{card.cardClass}</span>
         </div>
         {!compact && sig && (
-          <div className="mx-2 mt-1 flex-1 rounded-md bg-white/[0.04] px-2 py-1.5">
+          <div className="mx-2 mt-1 shrink-0 rounded-md px-2 py-1.5" style={{ background: `${p.base}14`, boxShadow: `inset 0 0 0 1px ${p.base}26` }}>
             <div className="flex items-center justify-between gap-1">
               <span className="truncate text-[11px] font-semibold text-white">{sig.name}</span>
               <EnergyPips cost={sig.cost} />
@@ -59,6 +81,9 @@ export function CardFace({ card, priority = false, compact = false }: { card: Ca
           </span>
         </div>
       </div>
+      {/* Holographic foil + glare; visible while the card is tilted (see .pb-card rules in globals.css). */}
+      <div className={`pb-foil ${d.god ? "pb-foil-gold" : ""}`} aria-hidden />
+      <div className="pb-glare" aria-hidden />
     </div>
   );
 }

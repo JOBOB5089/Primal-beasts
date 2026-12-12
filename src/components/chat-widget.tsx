@@ -54,14 +54,19 @@ export function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="pb-chat"
-        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full border border-white/15 bg-surface-2 px-4 py-3 text-sm font-semibold text-white shadow-2xl transition hover:border-fire"
+        className="pb-chat-btn fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full border border-white/15 bg-surface-2 px-4 py-3 text-sm font-semibold text-white shadow-2xl transition hover:border-fire"
       >
         <span className="h-2.5 w-2.5 rounded-full bg-primal" aria-hidden />
-        {open ? "Close guide" : "Ask the Beast Guide"}
+        {open ? "Close guide" : (
+          <>
+            <span className="sm:hidden">Ask</span>
+            <span className="hidden sm:inline">Ask the Beast Guide</span>
+          </>
+        )}
       </button>
       <AnimatePresence>
       {open && (
-        <motion.section initial={{ opacity: 0, y: 16, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} transition={{ duration: 0.2 }} id="pb-chat" aria-label="Primal Beasts guide chat" className="fixed inset-x-3 bottom-20 z-50 flex max-h-[75vh] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl sm:inset-x-auto sm:right-4 sm:w-[380px]">
+        <motion.section initial={{ opacity: 0, y: 16, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} transition={{ duration: 0.2 }} id="pb-chat" aria-label="Primal Beasts guide chat" className="pb-chat-panel fixed inset-x-3 bottom-20 z-50 flex max-h-[75vh] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl sm:inset-x-auto sm:right-4 sm:w-[380px]">
           <header className="border-b border-line px-4 py-3">
             <p className="font-display text-xl text-white">Beast Guide</p>
             <p className="text-xs text-muted">Answers come from verified Primal Beasts info. Please don't share personal details here — chats are saved so the founder can follow up on questions.</p>
