@@ -1,0 +1,56 @@
+{
+ "families": {
+  "Fire": [
+   "Plasma",
+   "Lava",
+   "Ash"
+  ],
+  "Ice": [
+   "Frost",
+   "Blizzard",
+   "Frozen"
+  ],
+  "Nature": [
+   "Forest",
+   "Jungle",
+   "Poison"
+  ],
+  "Water": [
+   "Ocean",
+   "Cyclone",
+   "Deep Sea",
+   "Tsunami"
+  ],
+  "Dark": [
+   "Obsidian",
+   "Shadow",
+   "Nightmare",
+   "Abyss"
+  ],
+  "Cosmic/Celestial": [
+   "Crystal",
+   "Moon",
+   "Dimensional",
+   "Void",
+   "Time",
+   "Gravity"
+  ],
+  "Metal": [],
+  "Earth": [
+   "Sand",
+   "Mountain",
+   "Rock"
+  ],
+  "Wind/Lightning": [
+   "Thunder",
+   "Light",
+   "Storm",
+   "Sky"
+  ],
+  "Fighting": []
+ },
+ "omittedItems": {
+  "23": "Chrono Gear - time-related ability (slows time); omitted on founder instruction",
+  "33": "Chronorex Hourglass - time-related ability (rewinds 30 seconds); omitted on founder instruction"
+ }
+}

@@ -1,0 +1,247 @@
+[
+ {
+  "number": 1,
+  "name": "Dragon Scale Charm",
+  "slug": "dragon-scale-charm",
+  "rarity": "Common",
+  "ability": "Increases dragon health by 10% for one battle."
+ },
+ {
+  "number": 2,
+  "name": "Raptor Claw Band",
+  "slug": "raptor-claw-band",
+  "rarity": "Common",
+  "ability": "Increases dinosaur speed by 10%."
+ },
+ {
+  "number": 3,
+  "name": "Healing Herb Bundle",
+  "slug": "healing-herb-bundle",
+  "rarity": "Common",
+  "ability": "Restores minor injuries after battle."
+ },
+ {
+  "number": 4,
+  "name": "Elemental Crystal",
+  "slug": "elemental-crystal",
+  "rarity": "Common",
+  "ability": "Boosts elemental attacks by 5%."
+ },
+ {
+  "number": 5,
+  "name": "Swift Feather",
+  "slug": "swift-feather",
+  "rarity": "Common",
+  "ability": "Improves dodging ability slightly."
+ },
+ {
+  "number": 6,
+  "name": "Stoneheart Pendant",
+  "slug": "stoneheart-pendant",
+  "rarity": "Uncommon",
+  "ability": "Reduces earth-type damage by 20%."
+ },
+ {
+  "number": 7,
+  "name": "Frost Core Shard",
+  "slug": "frost-core-shard",
+  "rarity": "Uncommon",
+  "ability": "Ice attacks can briefly slow opponents."
+ },
+ {
+  "number": 8,
+  "name": "Flame Ember Gem",
+  "slug": "flame-ember-gem",
+  "rarity": "Uncommon",
+  "ability": "Fire attacks leave burn damage."
+ },
+ {
+  "number": 9,
+  "name": "Storm Sigil",
+  "slug": "storm-sigil",
+  "rarity": "Uncommon",
+  "ability": "Lightning attacks gain increased range."
+ },
+ {
+  "number": 10,
+  "name": "Ocean Pearl",
+  "slug": "ocean-pearl",
+  "rarity": "Uncommon",
+  "ability": "Gradually restores stamina during battle."
+ },
+ {
+  "number": 11,
+  "name": "Shadow Cloak Fragment",
+  "slug": "shadow-cloak-fragment",
+  "rarity": "Uncommon",
+  "ability": "Makes the user harder to detect."
+ },
+ {
+  "number": 12,
+  "name": "Solar Prism",
+  "slug": "solar-prism",
+  "rarity": "Rare",
+  "ability": "Light attacks become stronger against dark users."
+ },
+ {
+  "number": 13,
+  "name": "Lunar Mirror",
+  "slug": "lunar-mirror",
+  "rarity": "Rare",
+  "ability": "Creates one illusionary copy of the user."
+ },
+ {
+  "number": 14,
+  "name": "Gravity Stone",
+  "slug": "gravity-stone",
+  "rarity": "Rare",
+  "ability": "Temporarily increases physical strength."
+ },
+ {
+  "number": 15,
+  "name": "Crystal Aegis",
+  "slug": "crystal-aegis",
+  "rarity": "Rare",
+  "ability": "Generates a protective shield."
+ },
+ {
+  "number": 16,
+  "name": "Nature Seed Core",
+  "slug": "nature-seed-core",
+  "rarity": "Rare",
+  "ability": "Slowly heals allies nearby."
+ },
+ {
+  "number": 17,
+  "name": "Thunder King’s Fang",
+  "slug": "thunder-king-s-fang",
+  "rarity": "Epic",
+  "ability": "Greatly boosts thunder attacks."
+ },
+ {
+  "number": 18,
+  "name": "Magma Heart",
+  "slug": "magma-heart",
+  "rarity": "Epic",
+  "ability": "Fire users gain explosive finishing attacks."
+ },
+ {
+  "number": 19,
+  "name": "Leviathan Scale",
+  "slug": "leviathan-scale",
+  "rarity": "Epic",
+  "ability": "Water attacks gain crushing force."
+ },
+ {
+  "number": 20,
+  "name": "Void Fragment",
+  "slug": "void-fragment",
+  "rarity": "Epic",
+  "ability": "Allows short-range teleportation."
+ },
+ {
+  "number": 21,
+  "name": "Celestial Compass",
+  "slug": "celestial-compass",
+  "rarity": "Epic",
+  "ability": "Predicts incoming attacks for a short time."
+ },
+ {
+  "number": 22,
+  "name": "Titan Bone Relic",
+  "slug": "titan-bone-relic",
+  "rarity": "Epic",
+  "ability": "Increases physical durability by 40%."
+ },
+ {
+  "number": 24,
+  "name": "Dimensional Key",
+  "slug": "dimensional-key",
+  "rarity": "Legendary",
+  "ability": "Opens temporary portals between arenas."
+ },
+ {
+  "number": 25,
+  "name": "Eclipse Crown",
+  "slug": "eclipse-crown",
+  "rarity": "Legendary",
+  "ability": "Boosts all elemental powers by 25%."
+ },
+ {
+  "number": 26,
+  "name": "World Tree Seed",
+  "slug": "world-tree-seed",
+  "rarity": "Legendary",
+  "ability": "Creates a healing field for allies."
+ },
+ {
+  "number": 27,
+  "name": "Starforge Core",
+  "slug": "starforge-core",
+  "rarity": "Legendary",
+  "ability": "Enhances signature attacks dramatically."
+ },
+ {
+  "number": 28,
+  "name": "Dragon Emperor Crest",
+  "slug": "dragon-emperor-crest",
+  "rarity": "Mythic",
+  "ability": "Doubles dragon elemental output temporarily."
+ },
+ {
+  "number": 29,
+  "name": "Dinosaur Sovereign Crest",
+  "slug": "dinosaur-sovereign-crest",
+  "rarity": "Mythic",
+  "ability": "Doubles dinosaur elemental output temporarily."
+ },
+ {
+  "number": 30,
+  "name": "Core Nexus Fragment",
+  "slug": "core-nexus-fragment",
+  "rarity": "Mythic",
+  "ability": "Grants resistance to all elements."
+ },
+ {
+  "number": 31,
+  "name": "Void Titan Shard",
+  "slug": "void-titan-shard",
+  "rarity": "Mythic",
+  "ability": "Grants void manipulation abilities."
+ },
+ {
+  "number": 32,
+  "name": "Seraph Wing Feather",
+  "slug": "seraph-wing-feather",
+  "rarity": "Mythic",
+  "ability": "Allows flight and rapid regeneration."
+ },
+ {
+  "number": 34,
+  "name": "Titanis Rex Fang",
+  "slug": "titanis-rex-fang",
+  "rarity": "Divine",
+  "ability": "Cosmic attacks ignore most defenses."
+ },
+ {
+  "number": 35,
+  "name": "Eclipse Seraph Halo",
+  "slug": "eclipse-seraph-halo",
+  "rarity": "Divine",
+  "ability": "Greatly increases healing, speed, and power."
+ },
+ {
+  "number": 36,
+  "name": "Dimensional King’s Sigil",
+  "slug": "dimensional-king-s-sigil",
+  "rarity": "Divine",
+  "ability": "Temporarily bends reality within a limited area."
+ },
+ {
+  "number": 37,
+  "name": "Heart of the Nexus",
+  "slug": "heart-of-the-nexus",
+  "rarity": "Divine Artifact",
+  "ability": "The strongest item in existence. Can amplify any ability, stabilize dimensions, and unlock hidden evolutions."
+ }
+]

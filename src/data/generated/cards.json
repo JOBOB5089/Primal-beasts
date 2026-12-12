@@ -1,0 +1,3902 @@
+[
+ {
+  "number": 1,
+  "name": "Frost Fang",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Ice",
+  "power": 800,
+  "hp": 200,
+  "signatureAttack": {
+   "raw": "2 dragon: Frost Bite: 200",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Frost Bite",
+   "effect": "200",
+   "damage": {
+    "base": 200,
+    "modifier": null
+   }
+  },
+  "attack1": null,
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "frost-fang"
+ },
+ {
+  "number": 2,
+  "name": "Skyrender",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Wind",
+  "power": 320,
+  "hp": 210,
+  "signatureAttack": {
+   "raw": "2 dino, 3 dragon: Skybreak Dash: this card does not take damage for 3 turns and cannot attack in those turns (items not included), discard 3 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    },
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Skybreak Dash",
+   "effect": "this card does not take damage for 3 turns and cannot attack in those turns (items not included), discard 3 energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Punch: 50",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Punch",
+   "effect": "50",
+   "damage": {
+    "base": 50,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "skyrender"
+ },
+ {
+  "number": 3,
+  "name": "Solarith",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Fire",
+  "power": 940,
+  "hp": 270,
+  "signatureAttack": {
+   "raw": "4 dragon: Solar Flare: 200",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Solar Flare",
+   "effect": "200",
+   "damage": {
+    "base": 200,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dragon: Fireball: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Fireball",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "solarith"
+ },
+ {
+  "number": 4,
+  "name": "Nightmaw",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Shadow",
+  "power": 510,
+  "hp": 210,
+  "signatureAttack": {
+   "raw": "3 dragon: Night Slash: 150, discard 2 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Night Slash",
+   "effect": "150, discard 2 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dragon: Shadow Punch: 80",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Shadow Punch",
+   "effect": "80",
+   "damage": {
+    "base": 80,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "nightmaw"
+ },
+ {
+  "number": 5,
+  "name": "Terravolt",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Crystal",
+  "power": 420,
+  "hp": 210,
+  "signatureAttack": {
+   "raw": "2 dino, 2 dragon: Prism Cage: disable any card for the next 2 turns, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    },
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Prism Cage",
+   "effect": "disable any card for the next 2 turns, discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Rock Throw: 50",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Rock Throw",
+   "effect": "50",
+   "damage": {
+    "base": 50,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "terravolt"
+ },
+ {
+  "number": 6,
+  "name": "Infernyx",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Fire",
+  "power": 970,
+  "hp": 300,
+  "signatureAttack": {
+   "raw": "4 dragon: Infernal Catalyst: burn opponent for 50 constant damage over the next 3 turns",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Infernal Catalyst",
+   "effect": "burn opponent for 50 constant damage over the next 3 turns",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "Ability: Magma Circle: all fire types on your team get a 10% health boost, don't play this again",
+   "kind": "ability",
+   "cost": [],
+   "name": "Magma Circle",
+   "effect": "all fire types on your team get a 10% health boost, don't play this again",
+   "damage": null
+  },
+  "attack2": {
+   "raw": "3 dragon: Magma Fist: 150, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Magma Fist",
+   "effect": "150, discard 1 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "infernyx"
+ },
+ {
+  "number": 7,
+  "name": "Stormhydra",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Storm",
+  "power": 1020,
+  "hp": 280,
+  "signatureAttack": {
+   "raw": "4 dragon: Tempest Shot: 210",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Tempest Shot",
+   "effect": "210",
+   "damage": {
+    "base": 210,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dragon: Wind Pistol: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Wind Pistol",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "stormhydra"
+ },
+ {
+  "number": 8,
+  "name": "Lunaclaw",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Moon",
+  "power": 390,
+  "hp": 190,
+  "signatureAttack": {
+   "raw": "3 dragon: Crescent Mirage: your opponent skips a turn, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Crescent Mirage",
+   "effect": "your opponent skips a turn, discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Night Slash: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Night Slash",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "lunaclaw"
+ },
+ {
+  "number": 9,
+  "name": "Thornrax",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Nature",
+  "power": 470,
+  "hp": 250,
+  "signatureAttack": {
+   "raw": "3 dino, 1 dragon: Emerald Root Prison: take 2 energy from your opponent and attach to any card below 600 pwr, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    },
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Emerald Root Prison",
+   "effect": "take 2 energy from your opponent and attach to any card below 600 pwr, discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Rock Spike: 80",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Rock Spike",
+   "effect": "80",
+   "damage": {
+    "base": 80,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "thornrax"
+ },
+ {
+  "number": 10,
+  "name": "Duneraze",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Sand",
+  "power": 180,
+  "hp": 230,
+  "signatureAttack": {
+   "raw": "3 dragon: Sand Castle: protect any dragon for one turn (including items), discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Sand Castle",
+   "effect": "protect any dragon for one turn (including items), discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Sand Slash: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Sand Slash",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "duneraze"
+ },
+ {
+  "number": 11,
+  "name": "Ironflare",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Metal",
+  "power": 980,
+  "hp": 240,
+  "signatureAttack": {
+   "raw": "3 dragon: Hammer of Justice: 150, if used on a dragon paralyze it (cannot attack next turn), discard 2 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Hammer of Justice",
+   "effect": "150, if used on a dragon paralyze it (cannot attack next turn), discard 2 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dragon: Iron Fist: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Iron Fist",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "2 dragon, 1 dino: Shield: protect this card next turn, discard 2 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    },
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Shield",
+   "effect": "protect this card next turn, discard 2 energy",
+   "damage": null
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "ironflare"
+ },
+ {
+  "number": 12,
+  "name": "Nebulisk",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Cosmic",
+  "power": 1250,
+  "hp": 300,
+  "signatureAttack": {
+   "raw": "4 dragon: Galactic Surge: KO any dragon/dinosaur that is not cosmic type, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Galactic Surge",
+   "effect": "KO any dragon/dinosaur that is not cosmic type, discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "Ability: Item Master: play 2 items this turn",
+   "kind": "ability",
+   "cost": [],
+   "name": "Item Master",
+   "effect": "play 2 items this turn",
+   "damage": null
+  },
+  "attack2": {
+   "raw": "1 dragon: Cosmic Blade: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Cosmic Blade",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "nebulisk"
+ },
+ {
+  "number": 13,
+  "name": "Voltaris",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Plasma",
+  "power": 610,
+  "hp": 230,
+  "signatureAttack": {
+   "raw": "3 dragon: Plasma Burst: 150, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Plasma Burst",
+   "effect": "150, discard 1 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dragon: Plasma Charge: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Plasma Charge",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "voltaris"
+ },
+ {
+  "number": 14,
+  "name": "Tideclaw",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Ocean",
+  "power": 1010,
+  "hp": 290,
+  "signatureAttack": {
+   "raw": "4 dragon: Leviathan Fang: disable any attack, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Leviathan Fang",
+   "effect": "disable any attack, discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "1 dragon, 1 dino: Waterball: restore any player's health by 10% of one of your opponent's cards",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    },
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Waterball",
+   "effect": "restore any player's health by 10% of one of your opponent's cards",
+   "damage": null
+  },
+  "attack2": {
+   "raw": "3 dragon: Tidal Wave: 150, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Tidal Wave",
+   "effect": "150, discard 1 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "tideclaw"
+ },
+ {
+  "number": 15,
+  "name": "Gravikor",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Gravity",
+  "power": 1100,
+  "hp": 280,
+  "signatureAttack": {
+   "raw": "3 dragon: Comet Bombardment: 120+, deal 50 more damage for each extra cosmic type put down",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Comet Bombardment",
+   "effect": "120+, deal 50 more damage for each extra cosmic type put down",
+   "damage": {
+    "base": 120,
+    "modifier": "+"
+   }
+  },
+  "attack1": {
+   "raw": "2 dragon: Gravity Slam: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Gravity Slam",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "Ability: Heavy Field: opposing dragons need +1 energy to attack next turn, don't play this again",
+   "kind": "ability",
+   "cost": [],
+   "name": "Heavy Field",
+   "effect": "opposing dragons need +1 energy to attack next turn, don't play this again",
+   "damage": null
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "gravikor"
+ },
+ {
+  "number": 16,
+  "name": "Pyrefang",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Ash",
+  "power": 540,
+  "hp": 220,
+  "signatureAttack": {
+   "raw": "3 dragon: Ash Blade: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Ash Blade",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dragon: Ember Bite: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Ember Bite",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "pyrefang"
+ },
+ {
+  "number": 17,
+  "name": "Glacivern",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Frost",
+  "power": 350,
+  "hp": 200,
+  "signatureAttack": {
+   "raw": "3 dragon: Frozen Horizon Dive: 120, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Frozen Horizon Dive",
+   "effect": "120, discard 1 energy",
+   "damage": {
+    "base": 120,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dragon: Frost Claw: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Frost Claw",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "glacivern"
+ },
+ {
+  "number": 18,
+  "name": "Cryoshade",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Blizzard",
+  "power": 840,
+  "hp": 240,
+  "signatureAttack": {
+   "raw": "3 dragon: Whiteout Execution: 150",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Whiteout Execution",
+   "effect": "150",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dragon: Ice Shard: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Ice Shard",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "cryoshade"
+ },
+ {
+  "number": 19,
+  "name": "Cinderax",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Lava",
+  "power": 990,
+  "hp": 290,
+  "signatureAttack": {
+   "raw": "4 dragon: Eruption Nova: 200, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Eruption Nova",
+   "effect": "200, discard 1 energy",
+   "damage": {
+    "base": 200,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dragon: Lava Spit: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Lava Spit",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "Ability: Molten Core: this card's fire attacks deal +20 burn damage, don't play this again",
+   "kind": "ability",
+   "cost": [],
+   "name": "Molten Core",
+   "effect": "this card's fire attacks deal +20 burn damage, don't play this again",
+   "damage": null
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "cinderax"
+ },
+ {
+  "number": 20,
+  "name": "Thunderion",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Thunder",
+  "power": 520,
+  "hp": 220,
+  "signatureAttack": {
+   "raw": "3 dragon: Thunderclap Spear: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Thunderclap Spear",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dragon: Static Jab: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Static Jab",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "thunderion"
+ },
+ {
+  "number": 21,
+  "name": "Terra Golem",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Earth",
+  "power": 600,
+  "hp": 200,
+  "signatureAttack": {
+   "raw": "3 dragon: Continental Breaker: 130, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Continental Breaker",
+   "effect": "130, discard 1 energy",
+   "damage": {
+    "base": 130,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dragon: Boulder Punch: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Boulder Punch",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "terra-golem"
+ },
+ {
+  "number": 22,
+  "name": "Bouldrake",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Mountain",
+  "power": 440,
+  "hp": 220,
+  "signatureAttack": {
+   "raw": "3 dragon: Avalanche Rampart: protect this card and one other dragon for 1 turn (items included), discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Avalanche Rampart",
+   "effect": "protect this card and one other dragon for 1 turn (items included), discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Rock Slide: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Rock Slide",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "bouldrake"
+ },
+ {
+  "number": 23,
+  "name": "Aeroscythe",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Sky",
+  "power": 370,
+  "hp": 200,
+  "signatureAttack": {
+   "raw": "3 dragon: Sky Slicer: 120, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Sky Slicer",
+   "effect": "120, discard 1 energy",
+   "damage": {
+    "base": 120,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dragon: Gust Cut: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Gust Cut",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "aeroscythe"
+ },
+ {
+  "number": 24,
+  "name": "Tempestalon",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Cyclone",
+  "power": 1030,
+  "hp": 290,
+  "signatureAttack": {
+   "raw": "4 dragon: Hurricane Dominion: disable all opponent attacks for 2 turns, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Hurricane Dominion",
+   "effect": "disable all opponent attacks for 2 turns, discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "1 dragon: Wind Lash: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Wind Lash",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dragon: Storm Talon: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Storm Talon",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "tempestalon"
+ },
+ {
+  "number": 25,
+  "name": "Leviacrest",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Deep Sea",
+  "power": 1090,
+  "hp": 290,
+  "signatureAttack": {
+   "raw": "4 dragon: Abyssal Tyrant Wave: 210",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Abyssal Tyrant Wave",
+   "effect": "210",
+   "damage": {
+    "base": 210,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dragon, 1 dino: Tide Pull: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    },
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Tide Pull",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dragon: Crushing Depths: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Crushing Depths",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "leviacrest"
+ },
+ {
+  "number": 26,
+  "name": "Abysswing",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Abyss",
+  "power": 580,
+  "hp": 230,
+  "signatureAttack": {
+   "raw": "3 dragon: Midnight Undertow: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Midnight Undertow",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dragon: Dark Current: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Dark Current",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "abysswing"
+ },
+ {
+  "number": 27,
+  "name": "Floravex",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Nature",
+  "power": 260,
+  "hp": 200,
+  "signatureAttack": {
+   "raw": "3 dragon: Blooming Revival: restore any dragon's health by 20%, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Blooming Revival",
+   "effect": "restore any dragon's health by 20%, discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Thorn Whip: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Thorn Whip",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "floravex"
+ },
+ {
+  "number": 28,
+  "name": "Rootscale",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Forest",
+  "power": 930,
+  "hp": 280,
+  "signatureAttack": {
+   "raw": "4 dragon: Verdant Colossus: 200",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Verdant Colossus",
+   "effect": "200",
+   "damage": {
+    "base": 200,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dragon: Vine Strike: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Vine Strike",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "Ability: Deep Roots: this card cannot be swapped and gains 10% health, don't play this again",
+   "kind": "ability",
+   "cost": [],
+   "name": "Deep Roots",
+   "effect": "this card cannot be swapped and gains 10% health, don't play this again",
+   "damage": null
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "rootscale"
+ },
+ {
+  "number": 29,
+  "name": "Umbryx",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Void",
+  "power": 1040,
+  "hp": 300,
+  "signatureAttack": {
+   "raw": "4 dragon: Null Rift Slash: 210",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Null Rift Slash",
+   "effect": "210",
+   "damage": {
+    "base": 210,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dragon: Void Claw: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Void Claw",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dragon: Erase: disable any one ability or attack permanently, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Erase",
+   "effect": "disable any one ability or attack permanently, discard all energy",
+   "damage": null
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "umbryx"
+ },
+ {
+  "number": 30,
+  "name": "Nocturnis",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Nightmare",
+  "power": 1110,
+  "hp": 300,
+  "signatureAttack": {
+   "raw": "4 dragon: Eternal Fear Domain: opponent skips their next 2 turns, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Eternal Fear Domain",
+   "effect": "opponent skips their next 2 turns, discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Dread Claw: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Dread Claw",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dragon: Night Terror: 130, opponent discards 1 energy, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Night Terror",
+   "effect": "130, opponent discards 1 energy, discard 1 energy",
+   "damage": {
+    "base": 130,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "nocturnis"
+ },
+ {
+  "number": 31,
+  "name": "Starflare",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Celestial",
+  "power": 720,
+  "hp": 240,
+  "signatureAttack": {
+   "raw": "3 dragon: Stellar Lance Impact: 150, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Stellar Lance Impact",
+   "effect": "150, discard 1 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dragon: Star Spark: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Star Spark",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "starflare"
+ },
+ {
+  "number": 32,
+  "name": "Voidrake",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Dimensional",
+  "power": 1320,
+  "hp": 310,
+  "signatureAttack": {
+   "raw": "4 dragon: Rift Devastation Cannon: 220",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Rift Devastation Cannon",
+   "effect": "220",
+   "damage": {
+    "base": 220,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dragon: Dimension Slash: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Dimension Slash",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "4 dragon: Banish: KO any one non-dimensional dragon/dinosaur, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Banish",
+   "effect": "KO any one non-dimensional dragon/dinosaur, discard all energy",
+   "damage": null
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "voidrake"
+ },
+ {
+  "number": 33,
+  "name": "Pyrorex",
+  "subspecies": "Tyrannosaurus Rex",
+  "cardClass": "Dinosaur",
+  "element": "Lava",
+  "power": 1010,
+  "hp": 290,
+  "signatureAttack": {
+   "raw": "4 dino: Volcano King Roar: 200, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Volcano King Roar",
+   "effect": "200, discard 1 energy",
+   "damage": {
+    "base": 200,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Bite: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Bite",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dino: Magma Stomp: 140, burn 30 next turn, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Magma Stomp",
+   "effect": "140, burn 30 next turn, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "pyrorex"
+ },
+ {
+  "number": 34,
+  "name": "Terradon",
+  "subspecies": "Ankylosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Crystal",
+  "power": 430,
+  "hp": 210,
+  "signatureAttack": {
+   "raw": "3 dino: Crystal Fortress Slam: 120, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Crystal Fortress Slam",
+   "effect": "120, discard 1 energy",
+   "damage": {
+    "base": 120,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Tail Club: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Tail Club",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "terradon"
+ },
+ {
+  "number": 35,
+  "name": "Hydrakeel",
+  "subspecies": "Mosasaurus",
+  "cardClass": "Dinosaur",
+  "element": "Tsunami",
+  "power": 1120,
+  "hp": 290,
+  "signatureAttack": {
+   "raw": "4 dino: Abyssal Tsunami: 210",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Abyssal Tsunami",
+   "effect": "210",
+   "damage": {
+    "base": 210,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino, 1 dragon: Undertow: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    },
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Undertow",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dino: Crushing Bite: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Crushing Bite",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "hydrakeel"
+ },
+ {
+  "number": 36,
+  "name": "Venomcrest",
+  "subspecies": "Dilophosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Poison",
+  "power": 300,
+  "hp": 150,
+  "signatureAttack": {
+   "raw": "3 dino: Toxic Fang Rain: 80, poison opponent for 30 damage over the next 2 turns, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Toxic Fang Rain",
+   "effect": "80, poison opponent for 30 damage over the next 2 turns, discard 1 energy",
+   "damage": {
+    "base": 80,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Venom Spit: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Venom Spit",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "venomcrest"
+ },
+ {
+  "number": 37,
+  "name": "Skyterror",
+  "subspecies": "Quetzalcoatlus",
+  "cardClass": "Dinosaur",
+  "element": "Wind",
+  "power": 360,
+  "hp": 190,
+  "signatureAttack": {
+   "raw": "3 dino: Tempest Wing Blitz: 120, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Tempest Wing Blitz",
+   "effect": "120, discard 1 energy",
+   "damage": {
+    "base": 120,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Wing Slash: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Wing Slash",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "skyterror"
+ },
+ {
+  "number": 38,
+  "name": "Lumisaur",
+  "subspecies": "Parasaurolophus",
+  "cardClass": "Dinosaur",
+  "element": "Light",
+  "power": 570,
+  "hp": 220,
+  "signatureAttack": {
+   "raw": "3 dino: Radiant Pulse Heal: restore any dinosaur's health by 20%, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Radiant Pulse Heal",
+   "effect": "restore any dinosaur's health by 20%, discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dino: Light Beam: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Light Beam",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "lumisaur"
+ },
+ {
+  "number": 39,
+  "name": "Dreadspike",
+  "subspecies": "Ceratosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Shadow",
+  "power": 970,
+  "hp": 260,
+  "signatureAttack": {
+   "raw": "3 dino: Shadow Fang Carnage: 150, discard 2 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Shadow Fang Carnage",
+   "effect": "150, discard 2 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Claw Rake: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Claw Rake",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "dreadspike"
+ },
+ {
+  "number": 40,
+  "name": "Ironjaw",
+  "subspecies": "Carcharodontosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Metal",
+  "power": 1080,
+  "hp": 290,
+  "signatureAttack": {
+   "raw": "4 dino: Steel Tyrant Crush: 210",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Steel Tyrant Crush",
+   "effect": "210",
+   "damage": {
+    "base": 210,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Chomp: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Chomp",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dino: Iron Bite: 140, paralyze target dino (can't attack next turn), discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Iron Bite",
+   "effect": "140, paralyze target dino (can't attack next turn), discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "ironjaw"
+ },
+ {
+  "number": 41,
+  "name": "Astroraptor",
+  "subspecies": "Utahraptor",
+  "cardClass": "Dinosaur",
+  "element": "Cosmic",
+  "power": 1190,
+  "hp": 300,
+  "signatureAttack": {
+   "raw": "4 dino: Meteor Rift Strike: 200, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Meteor Rift Strike",
+   "effect": "200, discard 1 energy",
+   "damage": {
+    "base": 200,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Slash: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Slash",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "Ability: Star Speed: this card dodges the next attack, don't play this again",
+   "kind": "ability",
+   "cost": [],
+   "name": "Star Speed",
+   "effect": "this card dodges the next attack, don't play this again",
+   "damage": null
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "astroraptor"
+ },
+ {
+  "number": 42,
+  "name": "Glacieron",
+  "subspecies": "Brachiosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Frost",
+  "power": 980,
+  "hp": 270,
+  "signatureAttack": {
+   "raw": "4 dino: Frozen Titan Fall: 200",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Frozen Titan Fall",
+   "effect": "200",
+   "damage": {
+    "base": 200,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Stomp: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Stomp",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "glacieron"
+ },
+ {
+  "number": 43,
+  "name": "Quaketail",
+  "subspecies": "Iguanodon",
+  "cardClass": "Dinosaur",
+  "element": "Earth",
+  "power": 410,
+  "hp": 200,
+  "signatureAttack": {
+   "raw": "3 dino: Seismic Tailbreaker: 120, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Seismic Tailbreaker",
+   "effect": "120, discard 1 energy",
+   "damage": {
+    "base": 120,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Thumb Spike: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Thumb Spike",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "quaketail"
+ },
+ {
+  "number": 44,
+  "name": "Tempestrix",
+  "subspecies": "Carnotaurus",
+  "cardClass": "Dinosaur",
+  "element": "Storm",
+  "power": 990,
+  "hp": 280,
+  "signatureAttack": {
+   "raw": "4 dino: Thunderstorm Stampede: 200, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Thunderstorm Stampede",
+   "effect": "200, discard 1 energy",
+   "damage": {
+    "base": 200,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Horn Charge: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Horn Charge",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dino: Gale Rush: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Gale Rush",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "tempestrix"
+ },
+ {
+  "number": 45,
+  "name": "Bloomhide",
+  "subspecies": "Styracosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Nature",
+  "power": 280,
+  "hp": 150,
+  "signatureAttack": {
+   "raw": "3 dino: Forest Heart Bloom: restore any dinosaur's health by 20%, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Forest Heart Bloom",
+   "effect": "restore any dinosaur's health by 20%, discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dino: Horn Jab: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Horn Jab",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "bloomhide"
+ },
+ {
+  "number": 46,
+  "name": "Mirageon",
+  "subspecies": "Velociraptor",
+  "cardClass": "Dinosaur",
+  "element": "Sand",
+  "power": 220,
+  "hp": 130,
+  "signatureAttack": {
+   "raw": "2 dino: Mirage Dash: dodge the next attack (items included), can't play this next turn",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Mirage Dash",
+   "effect": "dodge the next attack (items included), can't play this next turn",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "1 dino: Quick Bite: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Quick Bite",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "mirageon"
+ },
+ {
+  "number": 47,
+  "name": "Obsidigon",
+  "subspecies": "Spinosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Obsidian",
+  "power": 1100,
+  "hp": 290,
+  "signatureAttack": {
+   "raw": "4 dino: Blackstone Eruption: 210",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Blackstone Eruption",
+   "effect": "210",
+   "damage": {
+    "base": 210,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Sail Slash: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Sail Slash",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dino: Obsidian Fang: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Obsidian Fang",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "obsidigon"
+ },
+ {
+  "number": 48,
+  "name": "Voltadon",
+  "subspecies": "Pachyrhinosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Plasma",
+  "power": 620,
+  "hp": 230,
+  "signatureAttack": {
+   "raw": "3 dino: Plasma Horn Cannon: 150, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Plasma Horn Cannon",
+   "effect": "150, discard 1 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Charge: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Charge",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "voltadon"
+ },
+ {
+  "number": 49,
+  "name": "Frosthorn",
+  "subspecies": "Triceratops",
+  "cardClass": "Dinosaur",
+  "element": "Ice",
+  "power": 340,
+  "hp": 190,
+  "signatureAttack": {
+   "raw": "3 dino: Glacial Charge: 120, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Glacial Charge",
+   "effect": "120, discard 1 energy",
+   "damage": {
+    "base": 120,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Horn Jab: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Horn Jab",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "frosthorn"
+ },
+ {
+  "number": 50,
+  "name": "Cryoraptor",
+  "subspecies": "Deinonychus",
+  "cardClass": "Dinosaur",
+  "element": "Frozen",
+  "power": 390,
+  "hp": 190,
+  "signatureAttack": {
+   "raw": "3 dino: Ice Fang Flashstep: 120, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Ice Fang Flashstep",
+   "effect": "120, discard 1 energy",
+   "damage": {
+    "base": 120,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Claw: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Claw",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "cryoraptor"
+ },
+ {
+  "number": 51,
+  "name": "Magmadon",
+  "subspecies": "Euoplocephalus",
+  "cardClass": "Dinosaur",
+  "element": "Lava",
+  "power": 960,
+  "hp": 270,
+  "signatureAttack": {
+   "raw": "4 dino: Molten Fortress Roll: 200",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Molten Fortress Roll",
+   "effect": "200",
+   "damage": {
+    "base": 200,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Club Tail: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Club Tail",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "magmadon"
+ },
+ {
+  "number": 52,
+  "name": "Sparkclaw",
+  "subspecies": "Troodon",
+  "cardClass": "Dinosaur",
+  "element": "Thunder",
+  "power": 530,
+  "hp": 220,
+  "signatureAttack": {
+   "raw": "3 dino: Lightning Claw Barrage: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Lightning Claw Barrage",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Zap: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Zap",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "sparkclaw"
+ },
+ {
+  "number": 53,
+  "name": "Stonejaw",
+  "subspecies": "Tarbosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Mountain",
+  "power": 1020,
+  "hp": 290,
+  "signatureAttack": {
+   "raw": "4 dino: Mountain King Stomp: 210",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Mountain King Stomp",
+   "effect": "210",
+   "damage": {
+    "base": 210,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Bite: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Bite",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dino: Boulder Crush: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Boulder Crush",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "stonejaw"
+ },
+ {
+  "number": 54,
+  "name": "Galecrest",
+  "subspecies": "Pteranodon",
+  "cardClass": "Dinosaur",
+  "element": "Cyclone",
+  "power": 370,
+  "hp": 190,
+  "signatureAttack": {
+   "raw": "3 dino: Cyclone Dive Spiral: 120, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Cyclone Dive Spiral",
+   "effect": "120, discard 1 energy",
+   "damage": {
+    "base": 120,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Beak Strike: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Beak Strike",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "galecrest"
+ },
+ {
+  "number": 55,
+  "name": "Airstalker",
+  "subspecies": "Microraptor",
+  "cardClass": "Dinosaur",
+  "element": "Sky",
+  "power": 250,
+  "hp": 140,
+  "signatureAttack": {
+   "raw": "2 dino: Sky Phantom Rush: 70, dodge the next attack, can't play this next turn",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Sky Phantom Rush",
+   "effect": "70, dodge the next attack, can't play this next turn",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Peck: 50",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Peck",
+   "effect": "50",
+   "damage": {
+    "base": 50,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "airstalker"
+ },
+ {
+  "number": 56,
+  "name": "Wavejaw",
+  "subspecies": "Elasmosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Ocean",
+  "power": 590,
+  "hp": 230,
+  "signatureAttack": {
+   "raw": "3 dino: Oceanbreaker Surge: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Oceanbreaker Surge",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino, 1 dragon: Splash: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    },
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Splash",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "wavejaw"
+ },
+ {
+  "number": 57,
+  "name": "Tiderex",
+  "subspecies": "Allosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Tsunami",
+  "power": 1040,
+  "hp": 290,
+  "signatureAttack": {
+   "raw": "4 dino: Tsunami Devourer: 210",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Tsunami Devourer",
+   "effect": "210",
+   "damage": {
+    "base": 210,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino: Rip: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Rip",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dino: Flood Bite: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Flood Bite",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "tiderex"
+ },
+ {
+  "number": 58,
+  "name": "Vinerex",
+  "subspecies": "Acrocanthosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Jungle",
+  "power": 610,
+  "hp": 230,
+  "signatureAttack": {
+   "raw": "3 dino: Jungle Overgrowth: 140, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Jungle Overgrowth",
+   "effect": "140, discard 1 energy",
+   "damage": {
+    "base": 140,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Vine Lash: 60",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Vine Lash",
+   "effect": "60",
+   "damage": {
+    "base": 60,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "vinerex"
+ },
+ {
+  "number": 59,
+  "name": "Mossback",
+  "subspecies": "Apatosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Forest",
+  "power": 450,
+  "hp": 210,
+  "signatureAttack": {
+   "raw": "3 dino: Ancient Forest Guard: protect this card and one other dinosaur for 1 turn (items included), discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Ancient Forest Guard",
+   "effect": "protect this card and one other dinosaur for 1 turn (items included), discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dino: Tail Sweep: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Tail Sweep",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "mossback"
+ },
+ {
+  "number": 60,
+  "name": "Nightfang",
+  "subspecies": "Dakotaraptor",
+  "cardClass": "Dinosaur",
+  "element": "Dark",
+  "power": 970,
+  "hp": 260,
+  "signatureAttack": {
+   "raw": "3 dino: Darkclaw Execution: 150, discard 2 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Darkclaw Execution",
+   "effect": "150, discard 2 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Slash: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Slash",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "nightfang"
+ },
+ {
+  "number": 61,
+  "name": "Umbrosaur",
+  "subspecies": "Lambeosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Void",
+  "power": 1090,
+  "hp": 290,
+  "signatureAttack": {
+   "raw": "4 dino: Void Echo Collapse: 210",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Void Echo Collapse",
+   "effect": "210",
+   "damage": {
+    "base": 210,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Crest Slam: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Crest Slam",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dino: Silence: disable any one ability or attack for 2 turns, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Silence",
+   "effect": "disable any one ability or attack for 2 turns, discard all energy",
+   "damage": null
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "umbrosaur"
+ },
+ {
+  "number": 62,
+  "name": "Chronorex",
+  "subspecies": "Therizinosaurus",
+  "cardClass": "Dinosaur",
+  "element": "Time",
+  "power": 1350,
+  "hp": 310,
+  "signatureAttack": {
+   "raw": "4 dino: Temporal Extinction: opponent skips their next 2 turns, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Temporal Extinction",
+   "effect": "opponent skips their next 2 turns, discard all energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dino: Scythe Claw: 80",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Scythe Claw",
+   "effect": "80",
+   "damage": {
+    "base": 80,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dino: Time Rend: 150, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Time Rend",
+   "effect": "150, discard 1 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "chronorex"
+ },
+ {
+  "number": 63,
+  "name": "Void Titan",
+  "subspecies": null,
+  "cardClass": "God",
+  "element": "Dimensional Void",
+  "power": 1550,
+  "hp": 480,
+  "signatureAttack": {
+   "raw": "5 dragon: Infinite Void Collapse: KO all non-god cards on your opponent's field, discard all energy, can't play this attack again",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 5,
+     "type": "dragon"
+    }
+   ],
+   "name": "Infinite Void Collapse",
+   "effect": "KO all non-god cards on your opponent's field, discard all energy, can't play this attack again",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Void Slash: 90",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Void Slash",
+   "effect": "90",
+   "damage": {
+    "base": 90,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "4 dragon: Reality Tear: 210",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Reality Tear",
+   "effect": "210",
+   "damage": {
+    "base": 210,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "void-titan"
+ },
+ {
+  "number": 64,
+  "name": "Eclipse Seraph",
+  "subspecies": null,
+  "cardClass": "God",
+  "element": "Celestial Light",
+  "power": 1600,
+  "hp": 500,
+  "signatureAttack": {
+   "raw": "4 dragon: Eclipse Salvation: restore all your cards to max health, discard all energy, can't play this attack again",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Eclipse Salvation",
+   "effect": "restore all your cards to max health, discard all energy, can't play this attack again",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Light Lance: 90",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Light Lance",
+   "effect": "90",
+   "damage": {
+    "base": 90,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "4 dragon: Radiant Judgment: 210",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Radiant Judgment",
+   "effect": "210",
+   "damage": {
+    "base": 210,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "eclipse-seraph"
+ },
+ {
+  "number": 65,
+  "name": "Dimensional King",
+  "subspecies": null,
+  "cardClass": "God",
+  "element": "Reality / Dimension",
+  "power": 2000,
+  "hp": 600,
+  "signatureAttack": {
+   "raw": "5 dragon: Reality Erasure Singularity: KO any 2 cards regardless of type, discard all energy, can't play this attack again",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 5,
+     "type": "dragon"
+    }
+   ],
+   "name": "Reality Erasure Singularity",
+   "effect": "KO any 2 cards regardless of type, discard all energy, can't play this attack again",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Rift Slash: 100",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Rift Slash",
+   "effect": "100",
+   "damage": {
+    "base": 100,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "4 dragon: Dimension Cannon: 220",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Dimension Cannon",
+   "effect": "220",
+   "damage": {
+    "base": 220,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "dimensional-king"
+ },
+ {
+  "number": 66,
+  "name": "Titanis Rex",
+  "subspecies": "Giganotosaurus",
+  "cardClass": "God",
+  "element": "Cosmic Ruin",
+  "power": 1700,
+  "hp": 520,
+  "signatureAttack": {
+   "raw": "5 dino: Omega Extinction Beam: 250, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 5,
+     "type": "dino"
+    }
+   ],
+   "name": "Omega Extinction Beam",
+   "effect": "250, discard all energy",
+   "damage": {
+    "base": 250,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Titan Bite: 90",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Titan Bite",
+   "effect": "90",
+   "damage": {
+    "base": 90,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "4 dino: Cosmic Stomp: KO any one non-god dinosaur, discard all energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Cosmic Stomp",
+   "effect": "KO any one non-god dinosaur, discard all energy",
+   "damage": null
+  },
+  "corrections": [
+   {
+    "field": "subspecies",
+    "workbook": "Gigantosaurus",
+    "approved": "Giganotosaurus"
+   }
+  ],
+  "clarification": null,
+  "slug": "titanis-rex"
+ },
+ {
+  "number": 67,
+  "name": "Pebble Scout",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Rock",
+  "power": 100,
+  "hp": 100,
+  "signatureAttack": {
+   "raw": "3 dragon: Rock Trap: disable 1 dino for 1 turn, you cannot attack using this card next turn",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Rock Trap",
+   "effect": "disable 1 dino for 1 turn, you cannot attack using this card next turn",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Rock Throw: 50",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Rock Throw",
+   "effect": "50",
+   "damage": {
+    "base": 50,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "pebble-scout"
+ },
+ {
+  "number": 68,
+  "name": "Aqua Wyrm",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Water",
+  "power": 200,
+  "hp": 120,
+  "signatureAttack": {
+   "raw": "3 dragon: Waterfall: 100, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Waterfall",
+   "effect": "100, discard 1 energy",
+   "damage": {
+    "base": 100,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dino, 1 dragon: River Run: make any dragon dodge the next attack, you can only use this 3 times, also discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    },
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "River Run",
+   "effect": "make any dragon dodge the next attack, you can only use this 3 times, also discard 1 energy",
+   "damage": null
+  },
+  "attack2": null,
+  "corrections": [
+   {
+    "field": "name",
+    "workbook": "Aqua Wrym",
+    "approved": "Aqua Wyrm"
+   }
+  ],
+  "clarification": null,
+  "slug": "aqua-wyrm"
+ },
+ {
+  "number": 69,
+  "name": "Volt Striker",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Lightning",
+  "power": 750,
+  "hp": 200,
+  "signatureAttack": {
+   "raw": "4 dragon: 10,000 Volt Charge: 150, if used to attack a dragon paralyze it (unable to attack next turn), also discard 2 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "10,000 Volt Charge",
+   "effect": "150, if used to attack a dragon paralyze it (unable to attack next turn), also discard 2 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "1 dragon: Discharge: damage your own benched card by 40 to attach an energy to this card",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Discharge",
+   "effect": "damage your own benched card by 40 to attach an energy to this card",
+   "damage": null
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "volt-striker"
+ },
+ {
+  "number": 70,
+  "name": "Ember Drake",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Fire",
+  "power": 900,
+  "hp": 250,
+  "signatureAttack": {
+   "raw": "4 dragon: Fire Tornado: burn your opponent dealing constant 50 damage next 3 turns",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Fire Tornado",
+   "effect": "burn your opponent dealing constant 50 damage next 3 turns",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "1 dragon: Fireball: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Fireball",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dragon: Inferno Vortex: 150, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Inferno Vortex",
+   "effect": "150, discard 1 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "ember-drake"
+ },
+ {
+  "number": 71,
+  "name": "Gladirok",
+  "subspecies": null,
+  "cardClass": "Dragon",
+  "element": "Fighting",
+  "power": 900,
+  "hp": 250,
+  "signatureAttack": {
+   "raw": "4 dragon: Will of Steel: live on for 2 more turns, discard 3 energy and you can't play this attack again",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Will of Steel",
+   "effect": "live on for 2 more turns, discard 3 energy and you can't play this attack again",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "1 dragon: Slash: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dragon"
+    }
+   ],
+   "name": "Slash",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "3 dragon: Kingdom's Dawn: 150, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Kingdom's Dawn",
+   "effect": "150, discard 1 energy",
+   "damage": {
+    "base": 150,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "gladirok"
+ },
+ {
+  "number": 72,
+  "name": "Zigongasaurus",
+  "subspecies": null,
+  "cardClass": "Dinosaur",
+  "element": "Water",
+  "power": 100,
+  "hp": 150,
+  "signatureAttack": {
+   "raw": "4 dino: Way of Water: 100, discard 2 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Way of Water",
+   "effect": "100, discard 2 energy",
+   "damage": {
+    "base": 100,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "Ability: Reverse Waterfall: heal yourself 20% of the opponent's current health, don't use this ability next 3 turns",
+   "kind": "ability",
+   "cost": [],
+   "name": "Reverse Waterfall",
+   "effect": "heal yourself 20% of the opponent's current health, don't use this ability next 3 turns",
+   "damage": null
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "zigongasaurus"
+ },
+ {
+  "number": 73,
+  "name": "Speraptor",
+  "subspecies": null,
+  "cardClass": "Dinosaur",
+  "element": "Lightning",
+  "power": 200,
+  "hp": 150,
+  "signatureAttack": {
+   "raw": "3 dragon: Thunder Punch: 100, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    }
+   ],
+   "name": "Thunder Punch",
+   "effect": "100, discard 1 energy",
+   "damage": {
+    "base": 100,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Dodge: dodge the next attack including items, you can't play this attack next turn",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Dodge",
+   "effect": "dodge the next attack including items, you can't play this attack next turn",
+   "damage": null
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "speraptor"
+ },
+ {
+  "number": 74,
+  "name": "Blizaratop",
+  "subspecies": null,
+  "cardClass": "Dinosaur",
+  "element": "Ice",
+  "power": 750,
+  "hp": 190,
+  "signatureAttack": {
+   "raw": "3 dino: Blizzard: do 30 damage next 2 turns, discard 3 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Blizzard",
+   "effect": "do 30 damage next 2 turns, discard 3 energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dino: Ice Wall -40: deflect all damage next turn",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Ice Wall -40",
+   "effect": "deflect all damage next turn",
+   "damage": null
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": "Ice Wall -40: the \"-40\" means this card deals 40 damage to itself when using Ice Wall (founder clarification).",
+  "slug": "blizaratop"
+ },
+ {
+  "number": 75,
+  "name": "Nigeradon",
+  "subspecies": null,
+  "cardClass": "Dinosaur",
+  "element": "Rock",
+  "power": 600,
+  "hp": 200,
+  "signatureAttack": {
+   "raw": "3 dino: Landslide: 40+, do 40 more damage for each rock type active",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Landslide",
+   "effect": "40+, do 40 more damage for each rock type active",
+   "damage": {
+    "base": 40,
+    "modifier": "+"
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Boulder Throw: 20, deflect 50% damage, don't use this attack next turn",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Boulder Throw",
+   "effect": "20, deflect 50% damage, don't use this attack next turn",
+   "damage": {
+    "base": 20,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "nigeradon"
+ },
+ {
+  "number": 76,
+  "name": "Sorlosaur",
+  "subspecies": null,
+  "cardClass": "Dinosaur",
+  "element": "Fire",
+  "power": 800,
+  "hp": 300,
+  "signatureAttack": {
+   "raw": "1 dino, 2 dragon: Sunbeam: 120, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    },
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Sunbeam",
+   "effect": "120, discard 1 energy",
+   "damage": {
+    "base": 120,
+    "modifier": null
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Recharge: restore 50 health to any card, you can't use this card next 2 turns",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Recharge",
+   "effect": "restore 50 health to any card, you can't use this card next 2 turns",
+   "damage": null
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "sorlosaur"
+ },
+ {
+  "number": 77,
+  "name": "A-Raptor",
+  "subspecies": null,
+  "cardClass": "Dinosaur",
+  "element": "Fighting",
+  "power": 900,
+  "hp": 300,
+  "signatureAttack": {
+   "raw": "3 dragon, 2 dino: Roar: 60x, 60 more damage for each extra energy on this card, discard 1 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dragon"
+    },
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Roar",
+   "effect": "60x, 60 more damage for each extra energy on this card, discard 1 energy",
+   "damage": {
+    "base": 60,
+    "modifier": "x"
+   }
+  },
+  "attack1": {
+   "raw": "2 dino: Tail Whip: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Tail Whip",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": {
+   "raw": "2 dragon: Bite: 100, don't play this next turn",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Bite",
+   "effect": "100, don't play this next turn",
+   "damage": {
+    "base": 100,
+    "modifier": null
+   }
+  },
+  "corrections": [],
+  "clarification": null,
+  "slug": "a-raptor"
+ },
+ {
+  "number": 78,
+  "name": "Steagearadon",
+  "subspecies": null,
+  "cardClass": "Dinosaur",
+  "element": "Earth",
+  "power": 900,
+  "hp": 350,
+  "signatureAttack": {
+   "raw": "3 dino: Spiky Defence: reflect 50% of damage next turn, discard 2 energy",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 3,
+     "type": "dino"
+    }
+   ],
+   "name": "Spiky Defence",
+   "effect": "reflect 50% of damage next turn, discard 2 energy",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "1 dino: Tail Whip: 70",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 1,
+     "type": "dino"
+    }
+   ],
+   "name": "Tail Whip",
+   "effect": "70",
+   "damage": {
+    "base": 70,
+    "modifier": null
+   }
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "steagearadon"
+ },
+ {
+  "number": 79,
+  "name": "S-Rox",
+  "subspecies": null,
+  "cardClass": "God",
+  "element": "Cosmic",
+  "power": 1200,
+  "hp": 400,
+  "signatureAttack": {
+   "raw": "4 dino: Black Hole: restore all active dinosaurs' health to max, you can't play this attack again",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dino"
+    }
+   ],
+   "name": "Black Hole",
+   "effect": "restore all active dinosaurs' health to max, you can't play this attack again",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dino: Eclipse: dodge next 2 attacks, don't play this card next turn",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dino"
+    }
+   ],
+   "name": "Eclipse",
+   "effect": "dodge next 2 attacks, don't play this card next turn",
+   "damage": null
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "s-rox"
+ },
+ {
+  "number": 80,
+  "name": "Nebula Weaver",
+  "subspecies": null,
+  "cardClass": "God",
+  "element": "Cosmic",
+  "power": 1300,
+  "hp": 350,
+  "signatureAttack": {
+   "raw": "4 dragon: Meteor Shower: KO all active dinos, you cannot use this attack again, discard all energy from this card",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 4,
+     "type": "dragon"
+    }
+   ],
+   "name": "Meteor Shower",
+   "effect": "KO all active dinos, you cannot use this attack again, discard all energy from this card",
+   "damage": null
+  },
+  "attack1": {
+   "raw": "2 dragon: Ascension: attach an energy to any card, you cannot play this card next turn",
+   "kind": "attack",
+   "cost": [
+    {
+     "count": 2,
+     "type": "dragon"
+    }
+   ],
+   "name": "Ascension",
+   "effect": "attach an energy to any card, you cannot play this card next turn",
+   "damage": null
+  },
+  "attack2": null,
+  "corrections": [],
+  "clarification": null,
+  "slug": "nebula-weaver"
+ }
+]
