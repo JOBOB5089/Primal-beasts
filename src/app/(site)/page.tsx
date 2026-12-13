@@ -11,9 +11,9 @@ import { Reveal, Tilt } from "@/components/ui";
 
 export const revalidate = 60;
 
-const HERO_CARDS = ["infernyx", "pyrorex"];
-const CLASS_PREVIEW: Record<string, string> = { Dragon: "voidrake", Dinosaur: "obsidigon", God: "dimensional-king" };
-const FEATURED = ["nebulisk", "chronorex", "nocturnis", "tempestalon", "frost-fang", "terravolt", "hydrakeel", "astroraptor"];
+const HERO_CARDS = ["infernyx", "a-raptor"];
+const CLASS_PREVIEW: Record<string, string> = { Dragon: "stormhydra", Dinosaur: "sorlosaur", God: "nebula-weaver" };
+const FEATURED = ["nebulisk", "blizaratop", "frost-fang", "speraptor", "tempestalon", "steagearadon", "lunaclaw", "zigongasaurus"];
 /** FAQs already answered by the hero chips are left out on the home page to keep it light. */
 const FAQ_SKIP = new Set(["audience", "players", "duration", "price"]);
 
@@ -109,10 +109,10 @@ export default async function Home() {
               </div>
             </div>
             <div className="absolute left-0 top-12 w-[40%] -rotate-12 sm:left-2">
-              <Tilt>{heroCards[0] && <CardFace card={heroCards[0]} compact uid="hero-l" />}</Tilt>
+              <Tilt idle>{heroCards[0] && <CardFace card={heroCards[0]} compact uid="hero-l" />}</Tilt>
             </div>
             <div className="absolute right-0 top-12 w-[40%] rotate-12 sm:right-2">
-              <Tilt>{heroCards[1] && <CardFace card={heroCards[1]} compact uid="hero-r" />}</Tilt>
+              <Tilt idle idleDelay={3.5}>{heroCards[1] && <CardFace card={heroCards[1]} compact uid="hero-r" />}</Tilt>
             </div>
             <span className="font-display absolute bottom-6 right-0 rotate-6 rounded-xl bg-fire px-3 py-1.5 text-2xl text-black shadow-xl sm:right-4">₹{price}</span>
           </div>
@@ -135,7 +135,7 @@ export default async function Home() {
               <Reveal key={k} delay={i * 0.08}>
                 <Link href={`/cards?class=${k}`} className="group block rounded-2xl border border-line bg-surface p-2.5 transition hover:border-white/30 sm:p-4">
                   {preview && (
-                    <Tilt>
+                    <Tilt idle idleDelay={i * 2.3}>
                       <CardFace card={preview} compact uid={`class-${k}`} />
                     </Tilt>
                   )}
@@ -202,7 +202,7 @@ export default async function Home() {
             {gods.map((c, i) => (
               <Reveal key={c.slug} delay={i * 0.05}>
                 <Link href={`/cards/${c.slug}`} aria-label={`${c.name}, God, power ${c.power}`}>
-                  <Tilt>
+                  <Tilt idle idleDelay={i * 1.1}>
                     <CardFace card={c} compact uid={`god-${c.slug}`} />
                   </Tilt>
                 </Link>

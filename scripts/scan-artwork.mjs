@@ -5,8 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const out = { cards: {}, items: {} };
-for (const kind of ["cards", "items"]) {
+const out = { cards: {}, items: {}, concept: {} };
+for (const kind of ["cards", "items", "concept"]) {
   const dir = path.join(root, "public", "artwork", kind);
   if (!fs.existsSync(dir)) continue;
   for (const f of fs.readdirSync(dir)) {
@@ -15,4 +15,4 @@ for (const kind of ["cards", "items"]) {
   }
 }
 fs.writeFileSync(path.join(root, "src/data/generated/artwork.json"), JSON.stringify(out, null, 1));
-console.log(`artwork: ${Object.keys(out.cards).length} card images, ${Object.keys(out.items).length} item images`);
+console.log(`artwork: ${Object.keys(out.cards).length} card images, ${Object.keys(out.items).length} item images, ${Object.keys(out.concept).length} concept renders`);

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { cardArtwork, type Card } from "@/data/catalog";
+import { cardArtwork, cardConceptArt, type Card } from "@/data/catalog";
 import {
   cardDesign,
   type CardDesign,
@@ -799,20 +799,93 @@ export function GeneratedArt({
   card,
   uid,
   animate = true,
+  rich = false,
 }: {
   card: Card;
   uid?: string;
   animate?: boolean;
+  /** Heavy filter version (clouds, light rays, lit textured skin). Used only to pre-render concept art files. */
+  rich?: boolean;
 }) {
   const d = cardDesign(card);
-  const p = d.palette;
+  // Rich renders follow the official paintings: a dark, scaly creature lit from behind against a bright element sky.
+  const p = rich
+    ? { ...d.palette, light: d.palette.light, base: d.palette.dark, dark: d.palette.deep, bg: d.palette.base, bone: d.palette.bone }
+    : d.palette;
   const id = `pb-${uid ?? card.slug}`;
-  const c = creature(d, id);
+  const c = creature({ ...d, palette: p }, id);
   const god = d.god ? godOverlay({ d, id }) : null;
   const tilt = d.parts.tilt.toFixed(1);
   const sx = d.parts.headW.toFixed(3);
   const sy = d.parts.headH.toFixed(3);
   const particleColor = d.motif === "shards" ? "#ffffff" : p.light;
+  const seed = d.seed % 997;
+  const richDefs = rich ? (
+    <>
+      <filter id={`${id}-clouds`} x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="6" seed={seed} result="n" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1.9 0 -0.75" result="a" />
+        <feFlood floodColor={p.light} result="c" />
+        <feComposite in="c" in2="a" operator="in" />
+      </filter>
+      <filter id={`${id}-cloudsdark`} x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025 0.045" numOctaves="5" seed={seed + 7} result="n" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 2.2 0 -0.85" result="a" />
+        <feFlood floodColor={p.deep} result="c" />
+        <feComposite in="c" in2="a" operator="in" />
+      </filter>
+      <filter id={`${id}-rays`} x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="1.6" />
+      </filter>
+      <filter id={`${id}-paint`} x="-15%" y="-15%" width="130%" height="140%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed={seed + 3} result="warp" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="g" />
+        <feTurbulence type="turbulence" baseFrequency="0.6" numOctaves="2" seed={seed + 5} result="scales" />
+        <feColorMatrix in="scales" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.1" result="scaleA" />
+        <feComposite in="scaleA" in2="g" operator="in" result="scaleMask" />
+        <feGaussianBlur in="g" stdDeviation="0" result="gg" />
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="bump" />
+        <feSpecularLighting in="bump" surfaceScale="4" specularConstant="1.1" specularExponent="22" lightingColor="#ffffff" result="spec">
+          <fePointLight x={d.orb.x} y={d.orb.y - 30} z="40" />
+        </feSpecularLighting>
+        <feComposite in="spec" in2="g" operator="in" result="specIn" />
+        <feDiffuseLighting in="bump" surfaceScale="3" diffuseConstant="1.15" lightingColor="#ffffff" result="diff">
+          <feDistantLight azimuth="235" elevation="48" />
+        </feDiffuseLighting>
+        <feComposite in="gg" in2="diff" operator="arithmetic" k1="1.15" k2="0" k3="0" k4="0" result="lit" />
+        <feComposite in="lit" in2="g" operator="in" result="litIn" />
+        <feComposite in="scaleMask" in2="litIn" operator="arithmetic" k1="0" k2="0.18" k3="1" k4="0" result="tex" />
+        <feComposite in="specIn" in2="tex" operator="arithmetic" k1="0" k2="0.55" k3="1" k4="0" result="out" />
+        <feDropShadow dx="0" dy="2.5" stdDeviation="2.4" floodColor="#000" floodOpacity="0.75" />
+      </filter>
+      <filter id={`${id}-grain`} x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
+        <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed={seed + 11} />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.09 0" />
+      </filter>
+      <radialGradient id={`${id}-vig`} cx="50%" cy="45%" r="72%">
+        <stop offset="0.55" stopColor="#000" stopOpacity="0" />
+        <stop offset="1" stopColor="#000" stopOpacity="0.8" />
+      </radialGradient>
+      <linearGradient id={`${id}-fog`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={p.light} stopOpacity="0" />
+        <stop offset="1" stopColor={p.light} stopOpacity="0.35" />
+      </linearGradient>
+    </>
+  ) : null;
+  const rays = rich
+    ? Array.from({ length: 7 }, (_, i) => {
+        const a = -150 + i * 22 + (d.seed % 13);
+        return (
+          <path
+            key={i}
+            d={`M${d.orb.x} ${d.orb.y} L ${d.orb.x - 2.5} 160 L ${d.orb.x + 2.5} 160 Z`}
+            transform={`rotate(${a} ${d.orb.x} ${d.orb.y})`}
+            fill={p.light}
+            opacity={0.08 + (i % 3) * 0.04}
+          />
+        );
+      })
+    : null;
 
   return (
     <>
@@ -893,6 +966,7 @@ export function GeneratedArt({
               floodOpacity="0.65"
             />
           </filter>
+          {richDefs}
         </defs>
 
         {/* Layer 1 — far: backdrop, lit orb, element motif */}
@@ -917,7 +991,14 @@ export function GeneratedArt({
             r={d.orb.r}
             fill={`url(#${id}-orb)`}
           />
-          {d.motifItems.map((m, i) => (
+          {rich && (
+            <>
+              <rect x="-10" y="-10" width="120" height="120" filter={`url(#${id}-cloudsdark)`} opacity="0.85" />
+              <rect x="-10" y="-10" width="120" height="120" filter={`url(#${id}-clouds)`} opacity="0.45" />
+              <g filter={`url(#${id}-rays)`}>{rays}</g>
+            </>
+          )}
+          {!rich && d.motifItems.map((m, i) => (
             <MotifShape
               key={i}
               motif={d.motif}
@@ -943,20 +1024,22 @@ export function GeneratedArt({
             transformOrigin: "50px 50px",
           }}
         >
-          <ellipse
-            cx="50"
-            cy="95"
-            rx="22"
-            ry="3.5"
-            fill="#000"
-            opacity="0.45"
-          />
+          {!rich && (
+            <ellipse cx="50" cy="95" rx="22" ry="3.5" fill="#000" opacity="0.45" />
+          )}
           <g
-            transform={`rotate(${tilt} 50 56) translate(50 56) scale(${sx} ${sy}) translate(-50 -56) translate(50 54) scale(0.86) translate(-50 -54)`}
-            filter={`url(#${id}-shadow)`}
+            transform={`rotate(${tilt} 50 56) translate(50 56) scale(${sx} ${sy}) translate(-50 -56) translate(50 54) scale(${rich ? 1.12 : 0.86}) translate(-50 -54)`}
+            filter={rich ? `url(#${id}-paint)` : `url(#${id}-shadow)`}
           >
             {god?.back}
             {c.back}
+            {rich && (
+              <g filter={`url(#${id}-glow)`} opacity="0.9">
+                <Sym>
+                  <path d={c.head} fill="none" stroke={d.palette.light} strokeWidth="2.2" />
+                </Sym>
+              </g>
+            )}
             <Sym>
               <path d={c.head} fill={`url(#${id}-skin)`} />
               <path d={c.head} fill={`url(#${id}-hl)`} />
@@ -1013,6 +1096,23 @@ export function GeneratedArt({
             />
           ))}
         </g>
+        {rich && (
+          <g filter={`url(#${id}-glow)`}>
+            {Array.from({ length: 46 }, (_, i) => {
+              const r = ((d.seed >>> (i % 24)) ^ (i * 2654435761)) >>> 0;
+              const x = (r % 1000) / 10;
+              const y = ((r >>> 10) % 1000) / 10;
+              return <circle key={i} cx={x} cy={y} r={0.25 + ((r >>> 20) % 10) / 14} fill={i % 3 ? d.palette.light : d.palette.accent} opacity={0.5 + ((r >>> 4) % 5) / 10} />;
+            })}
+          </g>
+        )}
+        {rich && (
+          <g>
+            <rect x="-10" y="70" width="120" height="40" fill={`url(#${id}-fog)`} />
+            <rect x="-10" y="-10" width="120" height="120" fill={`url(#${id}-vig)`} />
+            <rect x="-10" y="-10" width="120" height="120" filter={`url(#${id}-grain)`} />
+          </g>
+        )}
       </svg>
     </>
   );
@@ -1035,17 +1135,23 @@ export function CardArt({
   showLabel?: boolean;
   uid?: string;
 }) {
-  const src = cardArtwork(card);
+  const official = cardArtwork(card);
+  const concept = official ? null : cardConceptArt(card);
+  const src = official ?? concept;
   if (src) {
+    // Raster art in 3D: the picture sits deeper than the card face and slides against the tilt (parallax),
+    // with a moving key light and an inner shadow so it reads as a window into the card.
     return (
-      <Image
-        src={src}
-        alt={`${card.name} official card artwork`}
-        fill
-        sizes={sizes}
-        className="object-cover"
-        priority={priority}
-      />
+      <div className="absolute inset-0 overflow-hidden" role="img" aria-label={official ? `${card.name} official card artwork` : `Concept art for ${card.name} (official artwork not yet added)`}>
+        <div className="pb-layer absolute -inset-[7%]" style={{ transform: "translate(calc(var(--px, 0) * -9px), calc(var(--py, 0) * -9px))" }}>
+          <Image src={src} alt="" fill sizes={sizes} className="object-cover" priority={priority} />
+        </div>
+        <div className="pb-art-light pointer-events-none absolute inset-0" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_22px_6px_rgba(0,0,0,0.65)]" aria-hidden />
+        {concept && showLabel && (
+          <span className="absolute bottom-1 right-1 rounded-sm bg-black/60 px-1 py-px text-[8px] font-semibold uppercase tracking-wider text-white/60">Concept art</span>
+        )}
+      </div>
     );
   }
   return (

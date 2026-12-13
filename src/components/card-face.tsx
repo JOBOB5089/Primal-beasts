@@ -46,7 +46,7 @@ export function CardFace({ card, priority = false, compact = false, uid }: { car
       <div className="relative flex h-full flex-col overflow-hidden rounded-[11px]" style={{ background: `linear-gradient(180deg, ${p.deep} 0%, #0e0e11 55%, ${p.deep} 100%)`, boxShadow: `inset 0 0 0 1px ${p.base}55` }}>
         <Corner variant={d.parts.marking} color={p.accent} className="left-1 top-1" />
         <Corner variant={d.parts.marking} color={p.accent} className="right-1 top-1 -scale-x-100" />
-        <div className="flex items-center justify-between gap-2 px-2.5 pt-2 pb-1.5">
+        <div className="pb-float flex items-center justify-between gap-2 px-2.5 pt-2 pb-1.5">
           <span className={`font-display leading-none text-white ${compact ? "text-[15px]" : "text-lg"} truncate`} style={{ textShadow: `0 0 12px ${p.base}` }}>
             {card.name}
           </span>
@@ -58,7 +58,7 @@ export function CardFace({ card, priority = false, compact = false, uid }: { car
         <div className="relative mx-2 min-h-0 flex-1 overflow-hidden rounded-md" style={{ boxShadow: `0 0 0 1px ${p.base}88, 0 0 18px -4px ${p.base}` }}>
           <CardArt card={card} priority={priority} showLabel={!compact} uid={uid} />
         </div>
-        <div className="flex items-center justify-between px-2.5 pt-1.5 text-[10px] uppercase tracking-wider">
+        <div className="pb-float flex items-center justify-between px-2.5 pt-1.5 text-[10px] uppercase tracking-wider">
           <span className="font-semibold" style={{ color: fam.color }}>
             {card.element}
           </span>
@@ -73,7 +73,7 @@ export function CardFace({ card, priority = false, compact = false, uid }: { car
             <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-white/60">{sig.effect}</p>
           </div>
         )}
-        <div className="flex items-center justify-between px-2.5 py-1.5">
+        <div className="pb-float flex items-center justify-between px-2.5 py-1.5">
           <span className="text-[10px] text-white/45">#{String(card.number).padStart(2, "0")}/80</span>
           <span className="font-display text-base leading-none">
             <span className="text-[10px] text-white/50">PWR </span>

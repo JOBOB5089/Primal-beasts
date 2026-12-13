@@ -77,10 +77,14 @@ export function familyOf(element: string) {
 export const ALL_ELEMENTS = Array.from(new Set(CARDS.map((c) => c.element))).sort();
 
 // ---------- Artwork ----------
-const ARTWORK = artworkJson as { cards: Record<string, string>; items: Record<string, string> };
+const ARTWORK = artworkJson as { cards: Record<string, string>; items: Record<string, string>; concept?: Record<string, string> };
 /** Returns the official artwork path if an approved image file exists, else null (placeholder is shown). */
 export function cardArtwork(card: Pick<Card, "slug">): string | null {
   return ARTWORK.cards[card.slug] ?? null;
+}
+/** Pre-rendered concept art (scripts/render-concept-art.tsx) for cards that have no official artwork yet. */
+export function cardConceptArt(card: Pick<Card, "slug">): string | null {
+  return ARTWORK.concept?.[card.slug] ?? null;
 }
 export function itemArtwork(item: Pick<Item, "slug">): string | null {
   return ARTWORK.items[item.slug] ?? null;

@@ -14,6 +14,31 @@ export function Card3DViewer({ children, frame, name }: { children: ReactNode; f
   const [dragging, setDragging] = useState(false);
   const drag = useRef<{ x: number; y: number; rx: number; ry: number; id: number } | null>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const [motion, setMotion] = useState<"off" | "on" | "unsupported">("off");
+  const [hasTouch, setHasTouch] = useState(false);
+  useEffect(() => setHasTouch(window.matchMedia("(hover: none)").matches && "DeviceOrientationEvent" in window), []);
+
+  // Phone motion: tilt the phone to turn the card.
+  useEffect(() => {
+    if (motion !== "on") return;
+    const on = (e: DeviceOrientationEvent) => {
+      if (e.beta == null || e.gamma == null) return;
+      setRot({ x: Math.max(-30, Math.min(30, -(e.beta - 45) * 0.7)), y: Math.max(-50, Math.min(50, e.gamma * 1.1)) });
+    };
+    window.addEventListener("deviceorientation", on);
+    return () => window.removeEventListener("deviceorientation", on);
+  }, [motion]);
+
+  async function enableMotion() {
+    setTouched(true);
+    const D = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+    try {
+      if (typeof D.requestPermission === "function" && (await D.requestPermission()) !== "granted") return setMotion("unsupported");
+      setMotion((m) => (m === "on" ? "off" : "on"));
+    } catch {
+      setMotion("unsupported");
+    }
+  }
 
   // Gentle idle sway until the visitor interacts, so it's obvious the card is 3D.
   useEffect(() => {
@@ -72,7 +97,7 @@ export function Card3DViewer({ children, frame, name }: { children: ReactNode; f
         aria-roledescription="3D card viewer"
         aria-label={`${name} card. Drag to rotate, or use the buttons below.`}
       >
-        <div className="pb-show-foil relative aspect-[63/88] w-full [transform-style:preserve-3d]" style={{ ...vars, transition: dragging || !touched ? "none" : "transform 0.5s cubic-bezier(.2,.8,.2,1)" }}>
+        <div className="pb-show-foil relative aspect-[63/88] w-full [transform-style:preserve-3d]" style={{ ...vars, transition: dragging || !touched || motion === "on" ? "none" : "transform 0.5s cubic-bezier(.2,.8,.2,1)" }}>
           {/* thickness */}
           {EDGES.map((z) => (
             <div key={z} className="pb-edge" style={{ background: frame, transform: `translateZ(${z}px)`, filter: "brightness(0.55)" }} aria-hidden />
@@ -117,6 +142,16 @@ export function Card3DViewer({ children, frame, name }: { children: ReactNode; f
         >
           Face front
         </button>
+        {hasTouch && motion !== "unsupported" && (
+          <button
+            type="button"
+            onClick={enableMotion}
+            aria-pressed={motion === "on"}
+            className={`rounded-full border px-4 py-2 text-sm font-semibold ${motion === "on" ? "border-primal bg-primal/15 text-primal-2" : "border-line bg-surface text-white"}`}
+          >
+            {motion === "on" ? "Motion on" : "Tilt phone"}
+          </button>
+        )}
       </div>
     </div>
   );

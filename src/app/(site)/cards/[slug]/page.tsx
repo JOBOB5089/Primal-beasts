@@ -49,7 +49,7 @@ export default async function CardPage({ params }: { params: Promise<{ slug: str
           <Card3DViewer frame={classFrame(card.cardClass)} name={card.name}>
             <CardFace card={card} priority uid={`${card.slug}-3d`} />
           </Card3DViewer>
-          <p className="mt-3 text-center text-xs text-muted">{hasArt ? "Drag the card to turn it." : "Drag to turn it · concept design, official artwork coming soon"}</p>
+          <p className="mt-3 text-center text-xs text-muted">{hasArt ? "Drag the card to turn it." : "Drag to turn it · concept art, official artwork coming soon"}</p>
         </div>
 
         <div>

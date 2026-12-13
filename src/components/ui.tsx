@@ -41,7 +41,7 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
  * Interactive 3D tilt. Rotates the card toward the pointer, lifts it, and feeds --px/--py (parallax depth for the
  * artwork layers) and --gx/--gy (foil + glare position) to everything inside. Mouse hover, or press-and-move on touch.
  */
-export function Tilt({ children, className = "", max = 16 }: { children: ReactNode; className?: string; max?: number }) {
+export function Tilt({ children, className = "", max = 20, idle = false, idleDelay = 0 }: { children: ReactNode; className?: string; max?: number; idle?: boolean; idleDelay?: number }) {
   const reduce = useReducedMotion();
   const inner = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
@@ -67,7 +67,7 @@ export function Tilt({ children, className = "", max = 16 }: { children: ReactNo
         cancelAnimationFrame(frame.current);
         frame.current = requestAnimationFrame(() => {
           el.classList.add("pb-active");
-          el.style.transform = `rotateY(${(x * max * 2).toFixed(2)}deg) rotateX(${(-y * max * 2).toFixed(2)}deg) translateZ(18px)`;
+          el.style.transform = `rotateY(${(x * max * 2).toFixed(2)}deg) rotateX(${(-y * max * 2).toFixed(2)}deg) translateZ(28px)`;
           el.style.setProperty("--px", (x * 2).toFixed(3));
           el.style.setProperty("--py", (y * 2).toFixed(3));
           el.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(1)}%`);
@@ -78,7 +78,7 @@ export function Tilt({ children, className = "", max = 16 }: { children: ReactNo
       onPointerCancel={reset}
       onPointerUp={(e) => e.pointerType !== "mouse" && reset()}
     >
-      <div ref={inner} className="pb-tilt relative transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]">
+      <div ref={inner} style={idle ? { animationDelay: `-${idleDelay}s` } : undefined} className={`pb-tilt ${idle ? "pb-idle" : ""} relative transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]`}>
         {children}
       </div>
     </div>

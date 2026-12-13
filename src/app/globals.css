@@ -162,3 +162,43 @@ body {
   html[data-orderbar="1"] .pb-chat-panel { bottom: 10rem; }
   .pb-chat-btn { transition: bottom 0.3s ease; }
 }
+
+/* ---------- Stronger 3D ---------- */
+@property --px { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --py { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --gx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --gy { syntax: "<percentage>"; inherits: true; initial-value: 40%; }
+
+/* key light sweeping over the artwork */
+.pb-art-light {
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 35%), rgb(255 255 255 / 0.35), transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+.pb-active .pb-art-light,
+.pb-show-foil .pb-art-light,
+.pb-idle .pb-art-light { opacity: 1; }
+
+/* name / stats float in front of the art */
+.pb-float {
+  transform: translate(calc(var(--px, 0) * 2.5px), calc(var(--py, 0) * 2.5px));
+  transition: transform 0.2s ease-out;
+}
+
+/* shadow that moves opposite to the tilt, like a card lifted off the table */
+.pb-active .pb-card,
+.pb-idle .pb-card {
+  box-shadow:
+    calc(var(--px, 0) * -16px) calc(var(--py, 0) * -16px + 26px) 44px -14px rgb(0 0 0 / 0.9),
+    0 0 0 1px rgb(255 255 255 / 0.04);
+}
+
+/* slow idle sway for showcase cards (hero, classes, Gods) so the 3D shows on phones too */
+@keyframes pb-sway {
+  0%, 100% { transform: rotateY(-13deg) rotateX(5deg); --px: -0.65; --py: -0.25; --gx: 22%; --gy: 30%; }
+  50% { transform: rotateY(13deg) rotateX(-5deg); --px: 0.65; --py: 0.25; --gx: 78%; --gy: 62%; }
+}
+.pb-idle:not(.pb-active) { animation: pb-sway 7s ease-in-out infinite; }
+.pb-idle .pb-foil { opacity: calc(var(--foil, 0.5) * 0.45); }
+.pb-idle .pb-glare { opacity: 0.8; }

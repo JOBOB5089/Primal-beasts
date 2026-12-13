@@ -15,7 +15,8 @@
     "hash-password": "node scripts/hash-password.mjs",
     "simulate": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/simulate.ts",
     "artwork:scan": "node scripts/scan-artwork.mjs",
-    "import:workbook": "python3 -I scripts/import_workbook.py data/Primal_beasts.xlsx src/data/generated"
+    "import:workbook": "python3 -I scripts/import_workbook.py data/Primal_beasts.xlsx src/data/generated",
+    "artwork:concept": "tsx scripts/render-concept-art.tsx"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.20.0",
