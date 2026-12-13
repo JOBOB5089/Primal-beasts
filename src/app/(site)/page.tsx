@@ -10,6 +10,7 @@ import { RandomCardButton } from "@/components/card-tools";
 import { Reveal, Tilt } from "@/components/ui";
 import { HeroStage } from "@/components/hero-stage";
 import { PackOpener } from "@/components/pack-opener";
+import { OrderForm } from "./order/order-form";
 
 export const revalidate = 60;
 
@@ -226,12 +227,10 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <OrderButton href={wa} label={`Order · ₹${price}`} size="lg" />
-              <Link href="/order" className="text-sm font-semibold text-white/80 underline-offset-4 hover:underline">
-                Order details
-              </Link>
-            </div>
+            <OrderForm number={settings.whatsapp_number} price={price} className="mt-6 rounded-2xl border border-line bg-black/30 p-4 sm:p-5" />
+            <Link href="/order" className="mt-3 inline-block text-sm font-semibold text-white/80 underline-offset-4 hover:underline">
+              Order details
+            </Link>
             <p className="mt-4 text-xs text-muted">Under 18? Ask a parent or guardian before ordering.</p>
           </div>
         </div>

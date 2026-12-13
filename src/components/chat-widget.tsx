@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 type Msg = { role: "customer" | "referee"; content: string };
 const KEY = "pb_chat_conversation";
-const SUGGESTIONS = ["What's inside a pack?", "Which is the strongest card?", "How do I play?", "How do I order?"];
+const SUGGESTIONS = ["What's inside a pack?", "Who wins, Pyrorex vs Hydrakeel?", "Best dragon team?", "How do I beat Dimensional King?", "How do I play?", "How do I order?"];
 
 /** Customer chat with the Referee/Concierge agent. All answers come from the server (/api/chat). */
 export function ChatWidget() {
@@ -74,7 +74,7 @@ export function ChatWidget() {
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
             {msgs.length === 0 && (
               <div className="space-y-2">
-                <p className="text-sm text-muted">Ask about cards, rules, packs, price or ordering.</p>
+                <p className="text-sm text-muted">Ask about cards, rules, strategy, packs, price or ordering. I can work out matchups, counters and legal teams from the card text.</p>
                 <div className="flex flex-wrap gap-2">
                   {SUGGESTIONS.map((s) => (
                     <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-line px-3 py-1.5 text-xs text-white hover:border-fire">

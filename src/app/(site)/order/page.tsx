@@ -28,7 +28,7 @@ export default async function OrderPage() {
           <div className="col-span-2 rounded-3xl border border-line bg-surface p-5 sm:col-span-1">
             <h2 className="font-display text-3xl">What's included</h2>
             <ul className="mt-3 space-y-2 text-sm text-white/80">
-              <li>• 1 physical Primal Beasts pack</li>
+              <li>• 1 to 6 physical Primal Beasts packs per order</li>
               <li>• 8–10 cards per pack</li>
               <li>• A chance of a high-value, powerful card</li>
               <li>• Quick Start + 14 rules printed on the pouch</li>
