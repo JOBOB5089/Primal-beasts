@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import { CardBack } from "@/components/card-back";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 
@@ -107,14 +107,8 @@ export function Card3DViewer({ children, frame, name }: { children: ReactNode; f
             {children}
           </div>
           {/* back */}
-          <div className="absolute inset-0 rounded-[14px] p-[3px] [backface-visibility:hidden]" style={{ transform: "rotateY(180deg) translateZ(3px)", background: frame }} aria-hidden>
-            <div className="relative flex h-full flex-col items-center justify-center overflow-hidden rounded-[11px] bg-[#0e0e11]">
-              <div className="absolute inset-0 opacity-60" style={{ background: "radial-gradient(circle at 30% 20%, rgb(63 191 47 / .35), transparent 55%), radial-gradient(circle at 70% 85%, rgb(255 90 31 / .35), transparent 55%)" }} />
-              <div className="absolute inset-3 rounded-lg border border-white/10" />
-              <div className="relative aspect-[719/332] w-[78%]">
-                <Image src="/images/brand/logo.png" alt="" fill sizes="260px" className="object-contain" />
-              </div>
-            </div>
+          <div className="absolute inset-0 [backface-visibility:hidden]" style={{ transform: "rotateY(180deg) translateZ(3px)" }}>
+            <CardBack frame={frame} />
           </div>
         </div>
       </div>

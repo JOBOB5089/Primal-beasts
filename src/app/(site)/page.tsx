@@ -8,10 +8,12 @@ import { CardFace } from "@/components/card-face";
 import { OrderButton } from "@/components/order-button";
 import { RandomCardButton } from "@/components/card-tools";
 import { Reveal, Tilt } from "@/components/ui";
+import { HeroStage } from "@/components/hero-stage";
+import { PackOpener } from "@/components/pack-opener";
 
 export const revalidate = 60;
 
-const HERO_CARDS = ["infernyx", "a-raptor"];
+const HERO_CARDS = ["infernyx", "eclipse-seraph", "frosthorn"];
 const CLASS_PREVIEW: Record<string, string> = { Dragon: "stormhydra", Dinosaur: "sorlosaur", God: "nebula-weaver" };
 const FEATURED = ["nebulisk", "blizaratop", "frost-fang", "speraptor", "tempestalon", "steagearadon", "lunaclaw", "zigongasaurus"];
 /** FAQs already answered by the hero chips are left out on the home page to keep it light. */
@@ -102,31 +104,18 @@ export default async function Home() {
             </ul>
           </div>
 
-          <div className="relative mx-auto h-[420px] w-full max-w-[520px] sm:h-[520px]">
-            <div className="pack-stage absolute left-1/2 top-1/2 h-[90%] w-[60%] -translate-x-1/2 -translate-y-1/2 rounded-[28px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
-              <div className="animate-float relative h-full w-full">
-                <Image src="/images/pack/pack-front.jpg" alt="The Primal Beasts pack: a white resealable pouch with the logo on the front" fill priority sizes="(max-width: 768px) 60vw, 330px" className="object-contain p-3 mix-blend-multiply" />
-              </div>
-            </div>
-            <div className="absolute left-0 top-12 w-[40%] -rotate-12 sm:left-2">
-              <Tilt idle>{heroCards[0] && <CardFace card={heroCards[0]} compact uid="hero-l" />}</Tilt>
-            </div>
-            <div className="absolute right-0 top-12 w-[40%] rotate-12 sm:right-2">
-              <Tilt idle idleDelay={3.5}>{heroCards[1] && <CardFace card={heroCards[1]} compact uid="hero-r" />}</Tilt>
-            </div>
-            <span className="font-display absolute bottom-6 right-0 rotate-6 rounded-xl bg-fire px-3 py-1.5 text-2xl text-black shadow-xl sm:right-4">₹{price}</span>
-          </div>
+          <HeroStage cards={heroCards} price={price} />
         </div>
       </section>
 
       {/* CLASSES */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-labelledby="discover">
         <Reveal>
-          <h2 id="discover" className="font-display text-5xl sm:text-6xl">
+          <h2 id="discover" className="font-display text-center text-5xl sm:text-6xl">
             Three classes. <span className="split-text">One winner.</span>
           </h2>
         </Reveal>
-        <div className="mt-8 grid max-w-4xl grid-cols-3 gap-3 sm:gap-5">
+        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-3 gap-3 sm:gap-5">
           {(["Dragon", "Dinosaur", "God"] as const).map((k, i) => {
             const preview = getCard(CLASS_PREVIEW[k]);
             const label = k === "Dinosaur" ? "Dinosaurs" : `${k}s`;
@@ -215,9 +204,7 @@ export default async function Home() {
       {/* PRICE + ORDER */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-labelledby="order">
         <div className="grid items-center gap-8 overflow-hidden rounded-3xl border border-fire/40 bg-gradient-to-br from-fire/15 via-surface to-primal/10 p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr]">
-          <div className="pack-stage relative mx-auto aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-2xl">
-            <Image src="/images/pack/pack-front.jpg" alt="Front of the Primal Beasts pack" fill sizes="320px" className="object-contain p-3" />
-          </div>
+          <PackOpener />
           <div>
             <h2 id="order" className="font-display text-5xl sm:text-6xl">Get your pack</h2>
             <p className="font-display mt-2 text-8xl leading-none text-white">

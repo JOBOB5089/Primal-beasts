@@ -29,7 +29,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="border-t border-line px-4 py-5 text-center text-xs text-muted">© {new Date().getFullYear()} Primal Beasts. Artwork marked “Concept art” or “Concept design” is not the official card artwork.</p>
+      <p className="border-t border-line px-4 py-5 text-center text-xs text-muted">© {new Date().getFullYear()} Primal Beasts.</p>
     </footer>
   );
 }
