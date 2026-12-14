@@ -84,7 +84,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       {tab === "rules" && (
         <div className="space-y-4">
           <Panel title="Quick start (printed on pack)"><ol className="list-decimal space-y-1 pl-5 text-sm">{QUICK_START.map((s) => <li key={s.step}>{s.printed}</li>)}</ol></Panel>
-          <Panel title="14 rules (printed on pack)"><ol className="list-decimal space-y-1 pl-5 text-sm">{RULES.map((r) => <li key={r.number}>{r.printed}</li>)}</ol></Panel>
+          <Panel title="Rules (1–14 printed on pack, 15+ added by founder)"><ol className="list-decimal space-y-1 pl-5 text-sm">{RULES.map((r) => <li key={r.number}>{r.printed}{r.source === "founder" ? ` (added by founder ${r.addedOn})` : ""}</li>)}</ol></Panel>
           <Panel title="Your clarifications"><ul className="list-disc space-y-1 pl-5 text-sm">{CLARIFICATIONS.map((c) => <li key={c.id}>{c.text}</li>)}</ul></Panel>
           <p className="text-xs text-muted">Rules are kept word-for-word from the pack and changed only in code review, so gameplay can't be altered silently.</p>
         </div>

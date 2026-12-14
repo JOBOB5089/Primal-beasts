@@ -50,7 +50,7 @@ print(json.dumps([[r[0],r[6],r[8],r[9],r[5],r[10]] for r in rows if isinstance(r
     expect(ITEMS.find((i) => /chrono/i.test(i.name))).toBeUndefined();
   });
   it("keeps all 14 printed rules and 5 quick start steps", () => {
-    expect(RULES.map((r) => r.number)).toEqual(Array.from({ length: 14 }, (_, i) => i + 1));
+    expect(RULES.map((r) => r.number)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
     expect(QUICK_START.length).toBe(5);
   });
 });

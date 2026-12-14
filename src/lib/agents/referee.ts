@@ -158,7 +158,7 @@ export function rulesReply(message: string, d: Detected, b: ProductBrief, cc: Co
   if (has("item") && !b.items.length && !b.rules.length) parts.push("There are 35 items, from Common up to the one-of-a-kind Divine Artifact (Heart of the Nexus). You can browse them on the Items page.");
 
   // ----- Rules -----
-  for (const r of reasoning ? [] : b.rules) parts.push(`Rule ${r.number}: ${r.text}`);
+  for (const r of reasoning ? [] : b.rules) parts.push(`Rule ${r.number}: ${r.text}${r.source === "founder" ? " (This is a new rule from the founder, so it isn't printed on current packs yet.)" : ""}`);
   if (b.quickStart && !reasoning) {
     parts.push(`Quick start:\n${QUICK_START.map((s) => `${s.step}. ${s.text}`).join("\n")}\nTo win: ${WIN_CONDITION}`);
   }

@@ -167,7 +167,7 @@ export function briefToContext(b: ProductBrief) {
 export function catalogIndex() {
   const cards = CARDS.map((c) => `#${c.number} ${c.name} | ${c.cardClass}${c.subspecies ? ` (${c.subspecies})` : ""} | ${c.element} | power ${c.power} | HP ${c.hp}`).join("\n");
   const items = ITEMS.map((i) => `${i.name} | ${i.rarity} | ${i.ability}`).join("\n");
-  return `CARD INDEX (80 cards, classes: ${CLASSES.join(", ")}):\n${cards}\n\nITEMS (${ITEMS.length}):\n${items}\n\nPRINTED RULES:\n${RULES.map((r) => `${r.number}. ${r.text}`).join("\n")}\n\nQUICK START:\n${QUICK_START.map((s) => `Step ${s.step}: ${s.text}`).join("\n")}\nWin condition: ${WIN_CONDITION}\nFounder clarifications:\n${CLARIFICATIONS.map((c) => `- ${c.text}`).join("\n")}`;
+  return `CARD INDEX (80 cards, classes: ${CLASSES.join(", ")}):\n${cards}\n\nITEMS (${ITEMS.length}):\n${items}\n\nRULES (1–14 printed on the pack; later ones added by the founder):\n${RULES.map((r) => `${r.number}. ${r.text}${r.source === "founder" ? " [new founder rule, not printed on current packs]" : ""}`).join("\n")}\n\nQUICK START:\n${QUICK_START.map((s) => `Step ${s.step}: ${s.text}`).join("\n")}\nWin condition: ${WIN_CONDITION}\nFounder clarifications:\n${CLARIFICATIONS.map((c) => `- ${c.text}`).join("\n")}`;
 }
 
 /** Customer concerns the Product Agent forwards to the Growth Agent (aggregated in the admin dashboard). */

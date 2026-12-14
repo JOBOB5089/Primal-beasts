@@ -5,7 +5,7 @@ import { QUICK_START, RULES, CLARIFICATIONS, WIN_CONDITION } from "@/data/rules"
 import { Reveal } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "How to play — quick start, board layout & all 14 rules",
+  title: "How to play — quick start, board layout & all 15 rules",
   description: "Learn Primal Beasts in minutes: the 5-step quick start, how to lay out your deck, energies, active and benched players, and all 14 official rules.",
   alternates: { canonical: "/how-to-play" },
 };
@@ -47,7 +47,7 @@ const GROUPS: { title: string; numbers: number[] }[] = [
   { title: "Starting & drawing", numbers: [1, 2, 3, 9] },
   { title: "Your field", numbers: [4, 8, 11] },
   { title: "Attacking", numbers: [6, 12, 13] },
-  { title: "Energy & swapping", numbers: [5, 14] },
+  { title: "Energy & swapping", numbers: [5, 14, 15] },
   { title: "Items", numbers: [7, 10] },
 ];
 
@@ -59,7 +59,7 @@ export default function HowToPlay() {
           <h1 className="font-display text-6xl sm:text-7xl">How to play</h1>
           <p className="mt-3 max-w-2xl text-lg text-white/75">2 players · 30–45 minutes · {WIN_CONDITION}</p>
           <div className="mt-6 flex flex-wrap gap-2 text-sm">
-            {["Quick start", "Board layout", "Energy", "The 14 rules"].map((t) => (
+            {["Quick start", "Board layout", "Energy", "The 15 rules"].map((t) => (
               <a key={t} href={`#${t.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="rounded-full border border-line px-4 py-1.5 hover:border-fire">
                 {t}
               </a>
@@ -118,10 +118,10 @@ export default function HowToPlay() {
         </div>
       </section>
 
-      <section id="the-14-rules" className="border-t border-line bg-surface/40">
+      <section id="the-15-rules" className="border-t border-line bg-surface/40">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-          <h2 className="font-display text-5xl">The 14 rules</h2>
-          <p className="mt-2 text-white/70">Exactly as printed on the back of every pack.</p>
+          <h2 className="font-display text-5xl">The 15 rules</h2>
+          <p className="mt-2 text-white/70">Rules 1–14 are printed on the back of every pack. Rule 15 is a new rule from the founder.</p>
           <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_340px]">
             <div className="grid gap-4 md:grid-cols-2">
               {GROUPS.map((g) => (
@@ -133,7 +133,14 @@ export default function HowToPlay() {
                       return (
                         <li key={n} className="flex gap-3">
                           <span className="font-display w-7 shrink-0 text-2xl leading-none text-fire">{n}</span>
-                          <span className="text-white/85">{r.text}</span>
+                          <span className="text-white/85">
+                            {r.text}
+                            {r.source === "founder" && (
+                              <span className="ml-2 inline-block rounded-full border border-primal/50 bg-primal/10 px-2 py-0.5 align-middle text-[11px] font-semibold uppercase tracking-wide text-primal-2">
+                                New · not on pack yet
+                              </span>
+                            )}
+                          </span>
                         </li>
                       );
                     })}

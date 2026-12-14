@@ -13,6 +13,9 @@ export interface Rule {
   printed: string;
   text: string;
   topics: string[];
+  /** "pack" = printed on the back of the pouch. "founder" = added by the founder later; `printed` then holds the founder's own words. */
+  source?: "pack" | "founder";
+  addedOn?: string;
 }
 
 export const QUICK_START: QuickStartStep[] = [
@@ -58,7 +61,18 @@ export const RULES: Rule[] = [
     text: "Discarded energy goes at the bottom of the energy pile. There must be at least 10 energies.",
     topics: ["energy", "discard", "deck"],
   },
+  {
+    number: 15,
+    printed: "benched characters may swap with a active player but it costs 1 turn",
+    text: "A benched player may swap places with an active player, but it costs you 1 turn.",
+    topics: ["swap", "bench", "active", "turn"],
+    source: "founder",
+    addedOn: "2026-12-14",
+  },
 ];
+
+/** Rules printed on the current pouch (the founder may add more on the website before new pouches are printed). */
+export const PRINTED_RULES = RULES.filter((r) => r.source !== "founder");
 
 /** Founder clarifications (2026-12-12). Shown with a "Founder clarification" label, never merged into printed text. */
 export const CLARIFICATIONS: { id: string; text: string; topics: string[] }[] = [
