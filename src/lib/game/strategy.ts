@@ -377,7 +377,7 @@ export function generalTipsText(): string {
     "Some strategy that follows straight from the rules:",
     "• Energy is your clock. You only get 1 energy per turn (rule 3), so a cheap attack you can use every turn often beats a big attack you wait four turns for. Ask me \"which attack should I use\" for any card and I'll work it out.",
     "• Plan your active line-up around rule 8: your active players' power must add up to less than 2001. One huge card can leave no room for anything else — ask me for the \"best dragon team\" (or dino, god, or an element) to see the strongest legal line-up.",
-    "• Use your bench. Benched players can't attack or be attacked (rule 11), so a card there is safe until you need it. You can swap a benched player with an active one, but it costs you a turn (rule 15) — so swap before a hurt player gets knocked out, not after.",
+    "• Use your bench. Benched players can't attack or be attacked (rule 11), so a card there is safe until you need it. You can swap a benched player with an active one, but the player who swaps in has to wait a turn before attacking (rule 15) — so swap early, before a hurt player gets knocked out.",
     "• Only one attack per turn (rule 6) — spread pressure and pick the target you can knock out soonest. You win at 5 knockouts, and Gods count too.",
     "• Ask me \"who wins, X vs Y\" or \"how do I beat X\" and I'll work out the turn-by-turn race from the card text.",
   ].join("\n");

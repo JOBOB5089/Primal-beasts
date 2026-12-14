@@ -64,9 +64,10 @@ export const RULES: Rule[] = [
   {
     number: 15,
     printed: "benched characters may swap with a active player but it costs 1 turn",
-    text: "A benched player may swap places with an active player, but it costs you 1 turn.",
+    text: "A benched player may swap places with an active player, but the player who swaps in must wait 1 turn before it can attack.",
     topics: ["swap", "bench", "active", "turn"],
     source: "founder",
+    // Founder clarified (2026-12-14): "costs 1 turn" means the swapped-in player waits a turn before attacking.
     addedOn: "2026-12-14",
   },
 ];

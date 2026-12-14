@@ -151,7 +151,7 @@ describe("ordering up to 6 packs", () => {
 describe("rule 15 (bench swap)", () => {
   it("the guide explains it and labels it as new", async () => {
     const r = await ask("can my benched player swap with an active player?");
-    expect(r.reply).toMatch(/Rule 15: A benched player may swap places with an active player, but it costs you 1 turn/);
+    expect(r.reply).toMatch(/Rule 15: A benched player may swap places with an active player, but the player who swaps in must wait 1 turn before it can attack/);
     expect(r.reply).toMatch(/new rule from the founder/);
     expect(r.escalated).toBe(false);
   });
