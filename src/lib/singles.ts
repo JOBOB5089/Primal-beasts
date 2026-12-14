@@ -2,18 +2,13 @@ import { CARDS, type Card } from "@/data/catalog";
 import { PACKS_IN_RUN, PRINT_RUN } from "@/data/print-run";
 
 /**
- * Single-card prices.
+ * Single-card prices (founder's formula).
  *
- * 1. Pack revenue if the whole run sells: PACKS_IN_RUN × official pack price (40 × ₹599 = ₹23,960).
- * 2. Every printed copy gets points = (power + POWER_FLOOR) ÷ copies printed of that card,
- *    so stronger and rarer cards earn more; the floor keeps weak cards from being near-free.
- * 3. Estimated value of one copy = run revenue × its points ÷ the points of all copies in the run.
- *    (The values of all copies add up exactly to the run revenue.)
- * 4. Single price = estimated value × SINGLES_MARKUP, rounded UP to the next ₹10.
+ * Run value = PACKS_IN_RUN × official pack price (40 × ₹599 = ₹23,960).
+ * Tier value = run value ÷ number of cards of that tier printed in the run
+ *   (e.g. Gods: ₹23,960 ÷ 6 Gods printed = ₹3,993).
+ * Single price = tier value × the tier's multiplier, rounded UP to the next ₹10. Every card in a tier costs the same.
  */
-export const SINGLES_MARKUP = 1.5;
-export const POWER_FLOOR = 500;
-
 export type Tier = "Common" | "Uncommon" | "Rare" | "Ultra Rare" | "Mythic";
 export const TIERS: Tier[] = ["Common", "Uncommon", "Rare", "Ultra Rare", "Mythic"];
 
@@ -25,25 +20,40 @@ export function tierOf(c: Pick<Card, "cardClass" | "power">): Tier {
   return "Common";
 }
 
+export const TIER_MULTIPLIER: Record<Tier, number> = {
+  Common: 0.5,
+  Uncommon: 0.5,
+  Rare: 1.2,
+  "Ultra Rare": 1.2,
+  Mythic: 1.5,
+};
+
 export interface SinglePrice {
   card: Card;
   tier: Tier;
-  value: number; // estimated value of one copy (unrounded)
+  value: number; // run value ÷ cards of this tier printed (unrounded)
+  multiplier: number;
   price: number; // what the customer pays
 }
-
-const points = (c: Card) => (c.power + POWER_FLOOR) / PRINT_RUN[c.number];
 
 export function runRevenue(packPrice: number) {
   return PACKS_IN_RUN * packPrice;
 }
 
+export function tierCopies(tier: Tier) {
+  return CARDS.filter((c) => tierOf(c) === tier).reduce((n, c) => n + PRINT_RUN[c.number], 0);
+}
+
+export function tierPrice(tier: Tier, packPrice: number) {
+  const value = runRevenue(packPrice) / tierCopies(tier);
+  return { value, price: Math.ceil((value * TIER_MULTIPLIER[tier]) / 10) * 10 };
+}
+
 export function singlePrices(packPrice: number): SinglePrice[] {
-  const totalPoints = CARDS.reduce((s, c) => s + PRINT_RUN[c.number] * points(c), 0);
-  const revenue = runRevenue(packPrice);
   return CARDS.map((card) => {
-    const value = (revenue * points(card)) / totalPoints;
-    return { card, tier: tierOf(card), value, price: Math.ceil((value * SINGLES_MARKUP) / 10) * 10 };
+    const tier = tierOf(card);
+    const { value, price } = tierPrice(tier, packPrice);
+    return { card, tier, value, multiplier: TIER_MULTIPLIER[tier], price };
   });
 }
 

@@ -138,7 +138,7 @@ export function rulesReply(message: string, d: Detected, b: ProductBrief, cc: Co
       parts.push(list.map((s) => `${s.card.name} is a ${s.tier} card. On its own it costs ${rupees(s.price)} as a single card.`).join("\n"));
     } else {
       const all = singlePrices(price).map((s) => s.price);
-      parts.push(`Yes, you can buy single cards. Prices go by rarity, from ${rupees(Math.min(...all))} for a Common card up to ${rupees(Math.max(...all))} for the rarest God card. See them all on the Singles page.`);
+      parts.push(`Yes, you can buy single cards. Prices go by rarity, from ${rupees(Math.min(...all))} for a Common card up to ${rupees(Math.max(...all))} for a God card. See them all on the Singles page.`);
     }
     parts.push("Pick your cards on the Singles page and tap Buy on WhatsApp. Cards are printed in limited numbers, so the founder confirms which ones are available.");
   }

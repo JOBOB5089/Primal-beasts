@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSettings } from "@/lib/repo";
-import { POWER_FLOOR, SINGLES_MARKUP, TIERS, runRevenue, singlePrices } from "@/lib/singles";
+import { TIERS, TIER_MULTIPLIER, runRevenue, singlePrices } from "@/lib/singles";
 import { PACKS_IN_RUN } from "@/data/print-run";
 import { SinglesShop } from "./singles-shop";
 
@@ -24,7 +24,6 @@ export default async function SinglesPage() {
     const ps = prices.filter((p) => p.tier === t).map((p) => p.price);
     return { tier: t, min: Math.min(...ps), max: Math.max(...ps), count: ps.length };
   });
-  const ex = prices.find((p) => p.card.slug === "pyrorex") ?? prices[0];
   return (
     <div className="mx-auto max-w-7xl px-4 pb-28 pt-10 sm:px-6">
       <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
@@ -40,7 +39,7 @@ export default async function SinglesPage() {
             <li key={r.tier} className="rounded-xl border border-line bg-surface px-3 py-2">
               <span className="block text-xs text-muted">{r.tier}</span>
               <span className="font-display text-2xl whitespace-nowrap">
-                {r.min === r.max ? rupees(r.min) : `${rupees(r.min)}–${r.max}`}
+                {rupees(r.min)}
               </span>
             </li>
           ))}
@@ -54,21 +53,38 @@ export default async function SinglesPage() {
           <h2 id="how-priced" className="font-display text-4xl">How prices are worked out</h2>
           <ol className="mt-4 space-y-3 text-white/80">
             <li>
-              <b className="text-white">1. A full print run</b> is {PACKS_IN_RUN} packs at {rupees(packPrice)}, so it is worth {rupees(runRevenue(packPrice))} when every pack sells.
+              <b className="text-white">1. A full print run</b> is {PACKS_IN_RUN} packs at {rupees(packPrice)}, worth {rupees(runRevenue(packPrice))} when every pack sells.
             </li>
             <li>
-              <b className="text-white">2. That amount is shared out across every card printed.</b> A card&apos;s share grows with its power and with how rare it is: cards
-              printed in fewer copies get a bigger share. (Share = power + {POWER_FLOOR}, divided by the copies printed.)
+              <b className="text-white">2. Rarer tiers have fewer cards printed</b>, so each card in that tier is worth a bigger slice: the run&apos;s value divided by how many
+              cards of that tier are printed.
             </li>
             <li>
-              <b className="text-white">3. That share is the card&apos;s estimated value</b> inside a pack. All the shares add up to exactly {rupees(runRevenue(packPrice))}.
-            </li>
-            <li>
-              <b className="text-white">4. A single costs {SINGLES_MARKUP}× its estimated value</b>, rounded up to the next ₹10, because you choose exactly what you get.
+              <b className="text-white">3. The single price</b> is that slice times the tier&apos;s rate, rounded up to the next ₹10:
             </li>
           </ol>
+          <div className="scroll mt-3 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-muted">
+                  <th className="py-1.5 font-medium">Tier</th>
+                  <th className="py-1.5 text-right font-medium">Rate</th>
+                  <th className="py-1.5 text-right font-medium">Single price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {range.map((r) => (
+                  <tr key={r.tier} className="border-t border-line">
+                    <td className="py-1.5">{r.tier}</td>
+                    <td className="py-1.5 text-right tabular-nums">{TIER_MULTIPLIER[r.tier]}×</td>
+                    <td className="py-1.5 text-right font-semibold tabular-nums">{rupees(r.min)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="mt-4 rounded-xl border border-line bg-black/30 p-3 text-sm text-white/75">
-            Example: {ex.card.name} is a {ex.tier} card worth about {rupees(Math.round(ex.value))} inside a pack, so on its own it costs {rupees(ex.price)}.
+            Example: the 6 Gods share {rupees(runRevenue(packPrice))}, so each is worth {rupees(Math.round(runRevenue(packPrice) / 6))}; at 1.5× a God single costs {rupees(range[4].min)}.
           </p>
         </div>
         <div className="rounded-3xl border border-line bg-surface p-6">

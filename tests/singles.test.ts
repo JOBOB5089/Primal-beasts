@@ -6,7 +6,7 @@ import { DEFAULT_AGENT_CONFIGS } from "@/lib/agents/config";
 import { handleCustomerMessage, type RefereeDeps } from "@/lib/agents/referee";
 import { MemoryStore } from "@/lib/agents/store";
 import { checkReplyMoney } from "@/lib/commercial";
-import { SINGLES_MARKUP, TIERS, runRevenue, singlePrices } from "@/lib/singles";
+import { TIERS, TIER_MULTIPLIER, singlePrices, tierCopies, tierPrice } from "@/lib/singles";
 import { whatsappSinglesLink } from "@/lib/whatsapp";
 
 const deps = (): RefereeDeps => ({
@@ -33,16 +33,16 @@ describe("print run", () => {
 
 describe("single-card prices", () => {
   const s = singlePrices(599);
-  it("estimated values of every printed copy add up to the full run's revenue", () => {
-    const sum = s.reduce((a, x) => a + x.value * PRINT_RUN[x.card.number], 0);
-    expect(sum).toBeCloseTo(runRevenue(599), 6);
-    expect(runRevenue(599)).toBe(23960);
-  });
-  it("charges at least 1.5× the estimated value, rounded up to ₹10", () => {
+  it("tier price = run value ÷ cards of that tier printed × multiplier, rounded up to ₹10", () => {
+    expect(TIER_MULTIPLIER).toEqual({ Common: 0.5, Uncommon: 0.5, Rare: 1.2, "Ultra Rare": 1.2, Mythic: 1.5 });
+    expect(tierCopies("Mythic")).toBe(6);
+    expect(TIERS.reduce((n, t) => n + tierCopies(t), 0)).toBe(360);
+    const want = { Common: 60, Uncommon: 150, Rare: 500, "Ultra Rare": 1800, Mythic: 5990 };
+    for (const t of TIERS) expect(tierPrice(t, 599).price).toBe(want[t]);
     for (const x of s) {
       expect(x.price % 10).toBe(0);
-      expect(x.price).toBeGreaterThanOrEqual(x.value * SINGLES_MARKUP);
-      expect(x.price - x.value * SINGLES_MARKUP).toBeLessThan(10);
+      expect(x.price).toBeGreaterThanOrEqual(x.value * x.multiplier);
+      expect(x.price - x.value * x.multiplier).toBeLessThan(10);
     }
   });
   it("rarer tiers cost more, and every God costs more than a pack", () => {
