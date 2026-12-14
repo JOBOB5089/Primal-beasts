@@ -1,3 +1,6 @@
+import { singlePriceOf } from "@/lib/singles";
+import { whatsappSinglesLink } from "@/lib/whatsapp";
+import { OrderButton } from "@/components/order-button";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,6 +37,7 @@ export default async function CardPage({ params }: { params: Promise<{ slug: str
   const related = CARDS.filter((c) => c.slug !== slug && familyOf(c.element).name === fam.name).slice(0, 6);
   const hasArt = Boolean(cardArtwork(card));
   const settings = await getSettings();
+  const single = singlePriceOf(card.slug, settings.official_price);
 
   return (
     <article className="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6">
@@ -139,6 +143,19 @@ export default async function CardPage({ params }: { params: Promise<{ slug: str
               Order a pack
             </Link>
           </div>
+          {single && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-5">
+              <div>
+                <p className="font-display text-4xl leading-none text-white">
+                  ₹{single.price} <span className="text-lg text-white/60">this card alone</span>
+                </p>
+                <p className="mt-1 text-sm text-white/70">
+                  {single.tier} · <Link href="/singles" className="underline-offset-4 hover:underline">how single prices work</Link>
+                </p>
+              </div>
+              <OrderButton href={whatsappSinglesLink(settings.whatsapp_number, [{ number: card.number, name: card.name, tier: single.tier, price: single.price }])} label="Buy this card" />
+            </div>
+          )}
         </div>
       </div>
 

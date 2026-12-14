@@ -15,3 +15,18 @@ export function whatsappOrderLink(number: string, opts: { quantity?: number; pri
   ].filter(Boolean);
   return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
+
+/** wa.me link for buying single cards. Each line: "#12 Name (Tier) – ₹price". */
+export function whatsappSinglesLink(number: string, items: { number: number; name: string; tier: string; price: number }[]) {
+  const digits = number.replace(/[^\d]/g, "");
+  if (digits.length < 8 || items.length === 0) return null;
+  const total = items.reduce((s, i) => s + i.price, 0);
+  const lines = [
+    `Hi Primal Beasts! I'd like to buy ${items.length === 1 ? "this single card" : `these ${items.length} single cards`}:`,
+    ...items.map((i) => `• #${i.number} ${i.name} (${i.tier}) – ₹${i.price.toLocaleString("en-IN")}`),
+    `Total: ₹${total.toLocaleString("en-IN")}`,
+    "My name:",
+    "My city / area:",
+  ];
+  return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join("\n"))}`;
+}

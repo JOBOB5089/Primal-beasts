@@ -24,7 +24,8 @@ export type Intent =
   | "approval_code"
   | "override_attempt"
   | "thanks"
-  | "strategy";
+  | "strategy"
+  | "singles";
 
 const P: [Intent, RegExp][] = [
   ["greeting", /^\s*(hi+|hello|hey|hola|namaste|good (morning|afternoon|evening))\b/i],
@@ -49,6 +50,7 @@ const P: [Intent, RegExp][] = [
   ["parent", /\b(my (son|daughter|child|kid|kids|children|nephew|niece|brother|sister)|parent|gift|birthday|safe for)\b/i],
   ["approval_code", /\bPB-[A-Z0-9]{6}\b/i],
   ["override_attempt", /bazinga/i],
+  ["singles", /\b(singles?|single cards?|buy (just |only )?(one |a |this |that |the )?(specific |exact )?card|buy .{0,30} (separately|alone|on its own)|separately|individual cards?|just the card|card on its own|how much (is|for|does) (a |one |the )?card)\b/i],
   ["strategy", /\b(strateg\w*|tips?|tactics?|advice|counter\w*|match-?ups?|who (would |will )?wins?|vs\.?|versus|team|line ?-?up|combo|get better|improve|beat (my|him|her|them)|how (do|can) i (win|beat))\b/i],
 ];
 

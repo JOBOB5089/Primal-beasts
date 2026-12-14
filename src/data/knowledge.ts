@@ -111,8 +111,9 @@ export const DEFAULT_FEATURES: Feature[] = [
   { key: "digital_game", name: "Online / app version of the game", status: "not_available", customerFacing: true, keywords: ["app", "online game", "play online", "mobile game", "digital version", "video game"], note: "" },
   { key: "customer_accounts", name: "Customer accounts / login", status: "not_available", customerFacing: true, keywords: ["account", "sign up", "register", "login"], note: "" },
   { key: "tournaments", name: "Official tournaments", status: "not_available", customerFacing: true, keywords: ["tournament", "competition", "league", "championship"], note: "" },
-  { key: "card_marketplace", name: "Card trading marketplace", status: "not_available", customerFacing: true, keywords: ["marketplace", "sell my cards", "buy single", "single card"], note: "" },
-  { key: "preorders", name: "Pre-orders / choosing specific cards", status: "not_available", customerFacing: true, keywords: ["choose cards", "pick which cards", "specific card", "guarantee", "guaranteed"], note: "Packs contain 8–10 cards; specific cards cannot be chosen." },
+  { key: "card_marketplace", name: "Card trading marketplace (customers selling or swapping cards)", status: "not_available", customerFacing: true, keywords: ["marketplace", "sell my cards", "trade cards with", "swap cards with"], note: "Buying single cards from Primal Beasts is available on the Singles page." },
+  { key: "preorders", name: "Pre-orders / choosing the cards inside a pack", status: "not_available", customerFacing: true, keywords: ["pre-order", "preorder", "pick which cards in my pack", "guarantee", "guaranteed"], note: "Packs are a surprise. To get one exact card, buy it as a single on the Singles page." },
+  { key: "single_cards", name: "Buying single cards (Singles page, ordered on WhatsApp)", status: "built_untested", customerFacing: true, keywords: [], note: "Fixed prices from the founder's formula. Availability is confirmed by the founder on WhatsApp." },
   { key: "admin_dashboard", name: "Founder admin dashboard", status: "built_untested", customerFacing: false, keywords: [], note: "" },
   { key: "agent_simulations", name: "Agent simulation testing", status: "built_untested", customerFacing: false, keywords: [], note: "" },
 ];

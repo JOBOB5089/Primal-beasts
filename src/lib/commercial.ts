@@ -1,3 +1,4 @@
+import { singlePriceAmounts } from "@/lib/singles";
 /**
  * Commercial policy — pure functions, enforced server-side for every customer-facing reply.
  *
@@ -80,9 +81,10 @@ export function checkReplyMoney(reply: string, ctx: CommercialContext, maxQty = 
   const violations: string[] = [];
   for (const { amount, context } of extractMoneyAmounts(reply)) {
     const isMultiple = units.some((u) => amount % u === 0 && amount / u >= 1 && amount / u <= maxQty);
+    const isSinglePrice = singlePriceAmounts(ctx.officialPrice).includes(amount) && /\b(single|singles|card|alone|separately|individual)\b/i.test(context);
     const isDiscountMention = discounts.includes(amount) && /\boff\b|discount|less|saving|save/i.test(context);
     // Stating the policy limit itself ("we can't go below ₹599") is fine because 599 is allowed; anything else is not.
-    if (!isMultiple && !isDiscountMention) violations.push(`Unapproved amount ₹${amount} in: "${context.trim()}"`);
+    if (!isMultiple && !isDiscountMention && !isSinglePrice) violations.push(`Unapproved amount ₹${amount} in: "${context.trim()}"`);
   }
   return violations;
 }

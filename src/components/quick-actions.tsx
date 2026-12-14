@@ -16,7 +16,7 @@ export function QuickActions({ price }: { price: number }) {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const showBar = scrolled && !pathname.startsWith("/order");
+  const showBar = scrolled && !pathname.startsWith("/order") && !pathname.startsWith("/singles");
   useEffect(() => {
     // Lets the chat button move up out of the bar's way (see globals.css).
     document.documentElement.dataset.orderbar = showBar ? "1" : "";
@@ -41,7 +41,7 @@ export function QuickActions({ price }: { price: number }) {
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-        className={`fixed left-4 z-40 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-surface-2 text-white shadow-xl transition-all duration-300 hover:border-fire ${showBar ? "bottom-24" : "bottom-4"} sm:bottom-4 ${scrolled ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
+        className={`fixed left-4 z-40 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-surface-2 text-white shadow-xl transition-all duration-300 hover:border-fire ${showBar ? "bottom-24" : "bottom-4"} sm:bottom-4 ${scrolled && !pathname.startsWith("/singles") ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
         aria-label="Back to top"
         tabIndex={scrolled ? 0 : -1}
       >

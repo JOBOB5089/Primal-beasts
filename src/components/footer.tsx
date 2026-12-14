@@ -24,6 +24,7 @@ export function Footer() {
           <h2 className="font-display text-xl text-white">Buy</h2>
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li><Link className="hover:text-white" href="/order">Order on WhatsApp</Link></li>
+            <li><Link className="hover:text-white" href="/singles">Buy single cards</Link></li>
             <li><Link className="hover:text-white" href="/#faq">FAQ</Link></li>
             <li><Link className="hover:text-white" href="/privacy">Privacy</Link></li>
           </ul>
